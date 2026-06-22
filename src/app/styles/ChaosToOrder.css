@@ -1,0 +1,1002 @@
+/*
+ * Modern Elegant CSS for "Chaos to Order" Animation
+ *
+ * Sophisticated monochromatic design with refined typography,
+ * precision spacing, and elegant visual hierarchy.
+ */
+
+/* ==========================================================================
+   Chaos to Order Animation Styles
+   (Design system variables are imported from globals.css)
+   ========================================================================== */
+
+/* ==========================================================================
+   General Layout & Animation Containers
+   ========================================================================== */
+
+.chaos-section {
+  position: relative;
+  height: 100vh;
+  background: transparent;
+  font-family: var(--font-sans);
+  margin-bottom: 0;
+}
+
+/* Mobile-optimized chaos section */
+.chaos-section.mobile-optimized {
+  height: 100vh; /* Same height for mobile since no scroll needed */
+}
+
+.sticky-container {
+  position: relative;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.three-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  transform: translateZ(0);
+}
+
+/* Mobile-optimized cards container */
+.cards-container.mobile-optimized {
+  pointer-events: auto; /* Enable touch interactions on mobile */
+}
+
+/* ==========================================================================
+   Modern Event Cards
+   ========================================================================== */
+
+.event-card-animated {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 240px;
+  height: 100px;
+  padding: var(--space-4);
+  background: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+  border: 1px solid var(--landing-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+  opacity: 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, width, height, padding;
+  transition: transform 0.3s ease, opacity 0.3s ease, width 0.3s ease, height 0.3s ease, 
+              padding 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  z-index: 10;
+  font-family: var(--font-sans);
+}
+
+.event-card-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  gap: var(--space-2);
+  flex-wrap: nowrap;
+}
+
+.event-card-logo-wrapper {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  padding: 2px;
+  transition: all 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+.event-card-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+}
+
+.event-card-logo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.event-card-animated:hover .event-card-logo-wrapper {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+/* Light mode logo wrapper */
+:root:not(.dark) .event-card-logo-wrapper {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+:root:not(.dark) .event-card-animated:hover .event-card-logo-wrapper {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.event-card-company {
+  padding: var(--space-1) var(--space-3);
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.025em;
+  text-transform: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.event-card-date {
+  font-size: 0.6rem;
+  color: var(--foreground-secondary);
+  font-weight: 500;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.event-card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--space-1);
+  color: var(--foreground-primary);
+  letter-spacing: -0.01em;
+}
+
+.event-card-type {
+  color: var(--foreground-tertiary);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* Calendar View (Organized Cards - Keep Full Content) */
+.event-card-animated.calendar-view {
+  display: block;
+  padding: var(--space-3);
+  background: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+  border: 1px solid var(--landing-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  overflow: hidden;
+  opacity: 1 !important;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* Keep all content visible in calendar view */
+.event-card-animated.calendar-view .event-card-logo-wrapper {
+  width: 20px;
+  height: 20px;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: all 0.3s ease;
+}
+
+.event-card-animated.calendar-view .event-card-logo {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: brightness(1) saturate(1.1);
+}
+
+.event-card-animated.calendar-view .event-card-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: var(--space-2);
+  gap: var(--space-2);
+}
+
+.event-card-animated.calendar-view .event-card-company,
+.event-card-animated.calendar-view .event-card-date,
+.event-card-animated.calendar-view .event-card-title,
+.event-card-animated.calendar-view .event-card-type {
+  display: block;
+}
+
+.event-card-animated.calendar-view .event-card-company {
+  font-size: 0.55rem;
+  padding: 2px var(--space-2);
+}
+
+.event-card-animated.calendar-view .event-card-date {
+  font-size: 0.55rem;
+}
+
+.event-card-animated.calendar-view .event-card-title {
+  font-size: 0.7rem;
+  margin-bottom: var(--space-1);
+  line-height: 1.3;
+}
+
+.event-card-animated.calendar-view .event-card-type {
+  font-size: 0.55rem;
+}
+
+.event-card-animated.calendar-view:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md), 0 0 0 1px var(--accent-border);
+  z-index: 20;
+}
+
+/* Card States */
+.event-card-animated.visible {
+  opacity: 1;
+}
+
+.event-card-animated.chaos-state {
+  opacity: 0.85;
+  background: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+  filter: none;
+}
+
+/* Ensure logos stay visible in all states */
+.event-card-animated.chaos-state .event-card-logo-wrapper,
+.event-card-animated.organizing .event-card-logo-wrapper,
+.event-card-animated.organized-list .event-card-logo-wrapper,
+.event-card-animated.calendar-view .event-card-logo-wrapper {
+  opacity: 1;
+  visibility: visible;
+}
+
+.event-card-animated.chaos-state .event-card-logo,
+.event-card-animated.organizing .event-card-logo,
+.event-card-animated.organized-list .event-card-logo,
+.event-card-animated.calendar-view .event-card-logo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.event-card-animated.organizing {
+  background: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+  border-color: var(--landing-border);
+  opacity: 0.95;
+}
+
+.event-card-animated.organized-list {
+  background: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+  border: 1px solid var(--landing-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   Elegant Calendar Components
+   ========================================================================== */
+
+.calendar-frame.clean-calendar {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  z-index: 3;
+  box-sizing: border-box;
+  background: var(--landing-secondary);
+  border: 1px solid var(--landing-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.calendar-header {
+  height: 80px;
+  padding: 0;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.calendar-month {
+  margin-bottom: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--foreground-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  text-align: center;
+  padding: var(--space-4) 0;
+  justify-items: center;
+  align-items: center;
+  width: 100%;
+  background: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+  border: none;
+  border-radius: 6px;
+}
+
+.calendar-days span {
+  padding: var(--space-2) 0;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: normal;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 8px;
+  background: var(--landing-primary);
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 500px;
+  padding: 12px;
+}
+
+.calendar-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 90px;
+  padding: 0;
+  background: var(--landing-primary);
+  border: 1px solid var(--landing-border-light);
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.calendar-cell:not(.has-event) {
+  opacity: 1;
+  padding: var(--space-2);
+}
+
+/* Hide day number when cell has an event card */
+.calendar-cell.has-event .day-number {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.calendar-cell:hover {
+  background: var(--landing-secondary);
+  transform: scale(1.01);
+  z-index: 10;
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--accent-border), 0 0 0 4px rgba(255, 255, 255, 0.04);
+}
+
+/* Optional programmatic active state for week/cell */
+.calendar-cell.is-active {
+  background: var(--landing-secondary);
+  box-shadow: inset 0 0 0 1px var(--accent-border), 0 0 0 6px rgba(255, 255, 255, 0.06);
+}
+
+.calendar-cell:hover .day-number,
+.calendar-cell.is-active .day-number {
+  color: var(--landing-text-secondary);
+}
+
+.calendar-cell .day-number {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  text-align: right;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground-tertiary);
+  transition: color 0.2s ease, opacity 0.2s ease;
+  height: 20px;
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+
+.calendar-cell:hover .day-number {
+  color: var(--foreground-secondary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Text Overlays & Labels
+   ========================================================================== */
+
+.event-list-label {
+  position: absolute;
+  opacity: 0;
+  z-index: 8;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.event-list-label h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--foreground-primary);
+  margin-bottom: var(--space-2);
+  letter-spacing: -0.01em;
+}
+
+.event-list-label p {
+  font-size: 0.9rem;
+  color: var(--foreground-secondary);
+  font-weight: 400;
+}
+
+.text-overlay-container {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.chaos-text-wrapper {
+  position: absolute;
+  width: 100%;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.order-text-wrapper {
+  position: absolute;
+  width: 100%;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.chaos-title,
+.order-title {
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(1.875rem, 4.25vw, 3rem);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+.chaos-subtitle,
+.order-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.01em;
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  line-height: 1.6;
+}
+
+.chaos-title {
+  color: var(--foreground-primary);
+  opacity: 1;
+  display: block;
+}
+
+.chaos-subtitle {
+  opacity: 1;
+  display: block;
+}
+
+.order-title {
+  display: none;
+  opacity: 0;
+  color: white;
+}
+
+.order-subtitle {
+  display: none;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+/* Large Desktop (1440px+) */
+@media (max-width: 1440px) {
+  .chaos-section {
+    height: 240vh;
+  }
+  
+  .calendar-frame.clean-calendar {
+    max-width: 85%;
+  }
+  
+  .text-overlay-container {
+    width: 85%;
+    max-width: 750px;
+  }
+  
+  .calendar-grid {
+    min-height: 450px;
+  }
+  
+  .event-card-animated {
+    width: 240px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .chaos-section {
+    height: 220vh;
+  }
+  
+  .calendar-frame.clean-calendar {
+    max-width: 88%;
+  }
+  
+  .event-card-animated {
+    width: 220px;
+    height: 95px;
+  }
+  
+  .text-overlay-container {
+    width: 85%;
+    max-width: 700px;
+  }
+  
+  .calendar-grid {
+    min-height: 420px;
+  }
+  
+  .chaos-title,
+  .order-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 1024px) {
+  .chaos-section {
+    height: 200vh;
+  }
+  
+  .event-card-animated {
+    width: 210px;
+    height: 92px;
+  }
+  
+  .calendar-frame.clean-calendar {
+    max-width: 90%;
+  }
+  
+  .text-overlay-container {
+    width: 88%;
+    max-width: 600px;
+  }
+  
+  .calendar-grid {
+    min-height: 400px;
+    gap: 6px;
+    padding: 10px;
+  }
+  
+  .calendar-cell {
+    min-height: 75px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chaos-section {
+    height: 180vh;
+  }
+
+  .event-card-animated {
+    width: 200px;
+    height: 90px;
+    padding: var(--space-3);
+  }
+
+  .event-card-title {
+    font-size: 0.75rem;
+  }
+
+  .event-card-company {
+    font-size: 0.55rem;
+    padding: 2px var(--space-2);
+  }
+  
+  .event-card-animated.calendar-view {
+    padding: var(--space-1);
+  }
+
+  .calendar-frame.clean-calendar {
+    max-width: 95%;
+  }
+
+  .calendar-grid {
+    min-height: 350px;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .calendar-header {
+    height: 65px;
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .calendar-month {
+    font-size: 1.1rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .calendar-days span {
+    font-size: 0.55rem;
+    padding: var(--space-1) 0;
+  }
+
+  .calendar-cell {
+    min-height: 70px;
+    padding: var(--space-2);
+  }
+
+  .calendar-cell .day-number {
+    font-size: 0.6rem;
+    height: 16px;
+  }
+
+  .event-list-label {
+    text-align: center;
+  }
+
+  .event-list-label h3 {
+    font-size: 1rem;
+  }
+
+  .event-list-label p {
+    font-size: 0.8rem;
+  }
+  
+  .text-overlay-container {
+    width: 90%;
+    max-width: 500px;
+  }
+  
+  .chaos-title,
+  .order-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+  }
+  
+  .chaos-subtitle,
+  .order-subtitle {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .chaos-section {
+    height: 160vh;
+  }
+  
+  .event-card-animated {
+    width: 180px;
+    height: 85px;
+    padding: var(--space-2);
+  }
+  
+  .calendar-frame.clean-calendar {
+    max-width: 98%;
+  }
+  
+  .calendar-grid {
+    min-height: 300px;
+    gap: 4px;
+    padding: 6px;
+  }
+  
+  .calendar-cell {
+    min-height: 60px;
+  }
+  
+  .text-overlay-container {
+    width: 92%;
+    max-width: 400px;
+  }
+  
+  .chaos-title,
+  .order-title {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  }
+  
+  .chaos-subtitle,
+  .order-subtitle {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chaos-section {
+    height: 140vh;
+  }
+  
+  .event-card-animated {
+    width: 160px;
+    height: 75px;
+    padding: var(--space-2);
+  }
+
+  .event-card-title {
+    font-size: 0.7rem;
+  }
+
+  .event-card-company {
+    font-size: 0.5rem;
+  }
+  
+  .event-card-animated.calendar-view {
+    padding: 6px;
+  }
+
+  .calendar-frame.clean-calendar {
+    max-width: 98%;
+  }
+
+  .calendar-grid {
+    min-height: 250px;
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .calendar-cell {
+    min-height: 60px;
+  }
+
+  .calendar-header {
+    padding: var(--space-3) var(--space-4);
+  }
+  
+  .text-overlay-container {
+    width: 95%;
+    max-width: 350px;
+  }
+  
+  .chaos-title,
+  .order-title {
+    font-size: clamp(1rem, 2.2vw, 1.4rem);
+  }
+  
+  .chaos-subtitle,
+  .order-subtitle {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .chaos-section {
+    height: 120vh;
+  }
+  
+  .event-card-animated {
+    width: 140px;
+    height: 65px;
+    padding: var(--space-1);
+  }
+  
+  .event-card-title {
+    font-size: 0.65rem;
+  }
+  
+  .event-card-company {
+    font-size: 0.45rem;
+  }
+  
+  .calendar-frame.clean-calendar {
+    max-width: 99%;
+  }
+
+  .calendar-grid {
+    min-height: 200px;
+    gap: 2px;
+    padding: 3px;
+  }
+  
+  .calendar-cell {
+    min-height: 50px;
+  }
+  
+  .text-overlay-container {
+    width: 98%;
+    max-width: 300px;
+  }
+  
+  .chaos-title,
+  .order-title {
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+  }
+  
+  .chaos-subtitle,
+  .order-subtitle {
+    font-size: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Light Mode Theme Overrides
+   ========================================================================== */
+
+:root:not(.dark) .event-card-animated {
+  background: linear-gradient(110deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+:root:not(.dark) .event-card-animated.chaos-state {
+  background: linear-gradient(110deg, #ffffff 0%, #f8fafc 100%);
+}
+
+:root:not(.dark) .event-card-animated.organizing {
+  background: linear-gradient(110deg, #ffffff 0%, #f8fafc 100%);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+:root:not(.dark) .event-card-animated.organized-list {
+  background: linear-gradient(110deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+:root:not(.dark) .event-card-title {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+:root:not(.dark) .event-card-date {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+:root:not(.dark) .event-card-type {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+:root:not(.dark) .calendar-frame.clean-calendar {
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+:root:not(.dark) .calendar-month {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+:root:not(.dark) .calendar-days {
+  background: linear-gradient(110deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+:root:not(.dark) .calendar-days span {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+:root:not(.dark) .calendar-grid {
+  background: #ffffff;
+}
+
+:root:not(.dark) .calendar-cell {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:root:not(.dark) .calendar-cell:hover {
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 0 4px rgba(0, 0, 0, 0.02);
+}
+
+:root:not(.dark) .calendar-cell.is-active {
+  background: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15), 0 0 0 6px rgba(0, 0, 0, 0.03);
+}
+
+:root:not(.dark) .calendar-cell .day-number {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+:root:not(.dark) .calendar-cell:hover .day-number,
+:root:not(.dark) .calendar-cell.is-active .day-number {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+/* Hide day number when cell has event in light mode too */
+:root:not(.dark) .calendar-cell.has-event .day-number {
+  opacity: 0;
+  visibility: hidden;
+}
+
+:root:not(.dark) .chaos-title {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+:root:not(.dark) .chaos-subtitle {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+:root:not(.dark) .order-title {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+:root:not(.dark) .order-subtitle {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+:root:not(.dark) .event-list-label h3 {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+:root:not(.dark) .event-list-label p {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+:root:not(.dark) .event-card-animated.calendar-view {
+  background: linear-gradient(110deg, #ffffff 0%, #f8fafc 100%);
+  opacity: 1 !important;
+}
+
+:root:not(.dark) .event-card-animated.calendar-view:hover {
+  border-color: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure logo wrapper has good contrast in light mode calendar view */
+:root:not(.dark) .event-card-animated.calendar-view .event-card-logo-wrapper {
+  background: rgba(0, 0, 0, 0.02);
+}

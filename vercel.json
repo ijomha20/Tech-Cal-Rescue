@@ -1,0 +1,14 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/ingestion",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/enrichment",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}
+
+

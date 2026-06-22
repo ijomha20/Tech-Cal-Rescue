@@ -1,0 +1,1073 @@
+/* ===================================
+   TECH DAY VIEW - DAILY CALENDAR LAYOUT STYLES
+   =================================== */
+
+/* ===================================
+   DAY VIEW SPECIFIC ORGANIZER LOGO POSITIONING
+   =================================== */
+
+/* ===================================
+   COMPACT CARDS (span 1-2) - Day View
+   =================================== */
+.tech-day-view .event-card[data-span="1"] .event-organizer-logo-corner,
+.tech-day-view .event-card[data-span="2"] .event-organizer-logo-corner {
+    position: absolute;
+    bottom: var(--space-sm); /* Keep at bottom as it was */
+    left: 0; /* Align with left edge of padding */
+    z-index: 10;
+    width: 18px; /* Consistent size */
+    height: 18px; /* Consistent size */
+    border-radius: 4px; /* Subtle rounded corners, not circular */
+    overflow: hidden;
+    background: transparent; /* Transparent background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none; /* No border */
+    transform: translate(0, 11px); /* Align with event dots */
+}
+
+/* Align event dots with logo for compact cards */
+.tech-day-view .event-card[data-span="1"] .event-day-dots,
+.tech-day-view .event-card[data-span="2"] .event-day-dots {
+    position: absolute;
+    bottom: var(--space-sm); /* Same as logo position */
+    right: var(--space-sm);
+    display: flex;
+    gap: 3px;
+    z-index: 10;
+    transform: translate(-6px, 6px); /* Move dots left and down */
+}
+
+/* Move arrow to top-right for compact day view cards */
+.tech-day-view .event-card[data-span="1"] .event-arrow-corner,
+.tech-day-view .event-card[data-span="2"] .event-arrow-corner {
+    position: absolute !important;
+    top: var(--space-sm) !important;
+    right: var(--space-sm) !important;
+    z-index: 10;
+    transform: translate(9px, -13px) !important;
+}
+
+/* Hide category pills for compact cards in day view */
+.tech-day-view .event-card[data-span="1"] .event-tags-section,
+.tech-day-view .event-card[data-span="2"] .event-tags-section {
+    display: none !important;
+}
+
+/* Hide event day meta for compact cards in day view */
+.tech-day-view .event-card[data-span="1"] .event-day-meta,
+.tech-day-view .event-card[data-span="2"] .event-day-meta {
+    display: none !important;
+}
+
+
+/* Hide event tags for compact and small cards in day view */
+.tech-day-view .event-card[data-span="1"] .event-tags-section,
+.tech-day-view .event-card[data-span="2"] .event-tags-section,
+.tech-day-view .event-card[data-span="3"] .event-tags-section,
+.tech-day-view .event-card[data-span="4"] .event-tags-section {
+    display: none !important;
+}
+
+/* ===================================
+   SMALL CARDS (span 3-4) - Day View
+   =================================== */
+.tech-day-view .event-card[data-span="3"] .event-organizer-logo-corner,
+.tech-day-view .event-card[data-span="4"] .event-organizer-logo-corner {
+    position: absolute;
+    bottom: var(--space-md);
+    left: var(--space-md);
+    z-index: 10;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Align event dots with logo for small cards */
+.tech-day-view .event-card[data-span="3"] .event-day-dots,
+.tech-day-view .event-card[data-span="4"] .event-day-dots {
+    position: absolute;
+    bottom: var(--space-md); /* Same as logo position */
+    right: var(--space-md);
+    display: flex;
+    gap: 3px;
+    z-index: 10;
+}
+
+/* ===================================
+   MEDIUM CARDS (span 5-6) - Day View
+   =================================== */
+.tech-day-view .event-card[data-span="5"] .event-organizer-logo-corner,
+.tech-day-view .event-card[data-span="6"] .event-organizer-logo-corner {
+    position: absolute;
+    bottom: var(--space-md);
+    left: var(--space-md);
+    z-index: 10;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-15px, 15px); /* Align with event dots horizontally and icons vertically */
+}
+
+/* Align event dots with logo for medium cards */
+.tech-day-view .event-card[data-span="5"] .event-day-dots,
+.tech-day-view .event-card[data-span="6"] .event-day-dots {
+    position: absolute;
+    bottom: var(--space-md); /* Same as logo position */
+    right: var(--space-md);
+    display: flex;
+    gap: 3px;
+    z-index: 10;
+    transform: translate(0, 15px); /* Align with logo vertically */
+}
+
+/* Move arrow to top-right for medium day view cards */
+.tech-day-view .event-card[data-span="5"] .event-arrow-corner,
+.tech-day-view .event-card[data-span="6"] .event-arrow-corner {
+    position: absolute !important;
+    top: var(--space-md) !important; /* Align with event name */
+    right: var(--space-md) !important; /* Right edge alignment */
+    z-index: 10;
+    transform: translate(10px, -45px) !important; /* Fine-tune position */
+}
+
+/* ===================================
+   LARGE CARDS (span 7-8) - Day View
+   =================================== */
+.tech-day-view .event-card[data-span="7"] .event-organizer-logo-corner,
+.tech-day-view .event-card[data-span="8"] .event-organizer-logo-corner {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: var(--space-lg);
+    z-index: 10;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Add transform to shift logo position */
+    transform: translate(-10px, 8px); /* Move logo left 10px and down 8px */
+}
+
+/* Align event dots with logo for large cards */
+.tech-day-view .event-card[data-span="7"] .event-day-dots,
+.tech-day-view .event-card[data-span="8"] .event-day-dots {
+    position: absolute;
+    bottom: var(--space-lg); /* Same as logo position */
+    right: var(--space-lg);
+    display: flex;
+    gap: 3px;
+    z-index: 10;
+    /* Add transform to shift dots position */
+    transform: translate(12px, 5px); /* Move dots right 12px and down 5px */
+}
+
+/* ===================================
+   EXTRA LARGE CARDS (span > 8) - Day View
+   =================================== */
+.tech-day-view .event-card[data-span-gt-8] .event-organizer-logo-corner {
+    position: absolute;
+    bottom: var(--space-lg);
+    left: var(--space-lg);
+    z-index: 10;
+    width: 36px; /* Double size for extra large cards */
+    height: 36px; /* Double size for extra large cards */
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-15px, 15px); /* Move logo left 15px and down 15px */
+}
+
+/* Align event dots with logo for extra large cards */
+.tech-day-view .event-card[data-span-gt-8] .event-day-dots {
+    position: absolute;
+    bottom: var(--space-lg); /* Same as logo position */
+    right: var(--space-lg);
+    display: flex;
+    gap: 3px;
+    z-index: 10;
+}
+
+/* ===================================
+   IMAGE STYLES - Day View (All Sizes)
+   =================================== */
+.tech-day-view .event-card .organizer-logo-corner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* SVG logos in day view */
+.tech-day-view .event-card .organizer-logo-corner-image[src$=".svg"] {
+    image-rendering: auto;
+    mix-blend-mode: normal;
+    filter: none;
+}
+
+/* SVG logos in compact day view cards - higher specificity to override container rules */
+.tech-day-view .event-card[data-span="1"] .organizer-logo-corner-image[src$=".svg"],
+.tech-day-view .event-card[data-span="2"] .organizer-logo-corner-image[src$=".svg"] {
+    image-rendering: auto;
+    mix-blend-mode: normal;
+    filter: none;
+
+}
+
+/* PNG logos in day view */
+.tech-day-view .event-card .organizer-logo-corner-image[src$=".png"] {
+    background: transparent;
+    mix-blend-mode: multiply;
+    filter: 
+        contrast(1.3) 
+        brightness(0.8) 
+        saturate(1.2)
+        drop-shadow(0 0 1px rgba(0,0,0,0.1));
+}
+
+/* SVG elements in day view */
+.tech-day-view .event-card svg.organizer-logo-corner-image {
+    mix-blend-mode: normal;
+    filter: none;
+}
+
+/* Ensure logo image fills the container properly */
+.tech-day-view .event-card[data-span="1"] .organizer-logo-corner-image,
+.tech-day-view .event-card[data-span="2"] .organizer-logo-corner-image {
+    width: 100% !important; /* Force override of inline styles */
+    height: 100% !important; /* Force override of inline styles */
+    object-fit: contain; /* Preserve aspect ratio, don't crop */
+    border-radius: 4px; /* Match container's subtle rounded corners */
+    image-rendering: auto; /* Override pixelated rendering for crisp logos */
+    display: block !important; /* Ensure it's visible */
+}
+
+/* ===================================
+   1. BASE CONTAINERS & LAYOUT
+   =================================== */
+
+/* Main day view container */
+.tech-day-view {
+    height: 100%;
+    overflow: auto;
+    background-color: var(--background-main);
+}
+
+/* Grid container setup */
+.tech-day-view-grid-container {
+    position: relative;
+    display: grid;
+    grid-template-rows: repeat(49, 40px); /* 49 half-hour slots to accommodate final time label - match week view height */
+    min-width: 800px;
+}
+
+/* ===================================
+   2. TIME SLOTS & GRID LINES
+   =================================== */
+
+.time-grid-line {
+    grid-column: 1 / -1; /* Span all columns */
+    border-bottom: 1px solid var(--border-subtle);
+    pointer-events: none;
+}
+
+.time-grid-line:nth-of-type(2n) {
+    border-bottom-style: dashed; /* Dashed line for the half-hour mark */
+}
+
+/* Time labels */
+.time-label {
+    grid-column: 1; /* Pinned to the first column */
+    grid-row: span 2; /* Spans a full hour */
+    display: flex;
+    align-items: center; /* Vertically center content WITHIN the label div */
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--foreground-tertiary);
+    user-select: none;
+    line-height: 1.2;
+    /* THIS IS THE KEY FIX: Pulls the label up by half its height to center it on the line */
+    transform: translateY(-50%); 
+    background-color: var(--background-main); /* Match background to hide the grid line behind it */
+    padding: 0 0.5rem;
+}
+
+.time-label .font-medium { 
+    font-weight: 500; 
+    color: var(--foreground-secondary); 
+}
+
+/* ===================================
+   3. CATEGORY COLUMNS & HEADERS
+   =================================== */
+
+/* Sticky header container */
+.category-header-container {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    background-color: var(--background-main);
+    border-bottom: 2px solid var(--border-default);
+}
+
+.category-header { 
+    padding: 0.75rem; 
+    text-align: center; 
+    border-left: 1px solid var(--border-subtle); 
+}
+
+.category-header:first-child { 
+    border-left: none; 
+}
+
+.category-title { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 0.5rem; 
+    font-size: 0.9rem; 
+    font-weight: 500; 
+    color: var(--foreground-primary); 
+}
+
+.category-count { 
+    margin-top: 0.125rem; 
+    font-size: 0.75rem; 
+    color: var(--foreground-tertiary); 
+}
+
+/* ===================================
+   4. DAY VIEW SPECIFIC EVENT CARD STYLES
+   =================================== */
+
+/* 
+   IMPORTANT: Core event card styling is handled by event-card-v8.css
+   This section only contains day view specific overrides and layout adjustments
+*/
+
+/* Day View Event Card Base Styles */
+.tech-day-view .event-card {
+    height: 100% !important; /* Essential for proper grid positioning */
+    width: 100% !important; /* Ensure full width within grid cell */
+    /* Bind to base card padding for consistent x/y anchors */
+    --card-pad: var(--space-lg);
+    padding: var(--card-pad) !important;
+    gap: 0 !important; /* Remove gap to prevent content shifting */
+    min-height: 20px !important;
+    margin: 0 !important; /* Remove margins that might affect grid positioning */
+    border-radius: var(--v8-radius-lg) !important;
+    /* Remove borders for cleaner look in day view */
+    border: none !important;
+    box-shadow: none !important;
+    /* Allow inline background styling to work for category colors */
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    overflow: visible !important;
+    position: relative !important;
+    align-items: stretch !important; /* Ensure content stretches to full width */
+    justify-content: flex-start !important; /* Align content to start */
+    display: flex !important; /* Ensure flex layout */
+    flex-direction: column !important; /* Ensure column layout */
+    /* Ensure grid positioning works correctly */
+    grid-column: auto !important;
+    grid-row: auto !important;
+}
+
+/* In dark mode, disable glass blur so pastel backgrounds show */
+.dark .tech-day-view .event-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Dark mode: ensure hover/glass does not tint over category pastel */
+.dark .tech-day-view .event-card.glass-card,
+.dark .tech-day-view .glass-card {
+    background: var(--category-bg) !important;
+}
+
+.dark .tech-day-view .event-card:hover {
+    background: var(--category-bg) !important;
+}
+
+/* Light mode: no additional glass background for day view event cards */
+
+/* Dark mode: keep neutral (no blur) so pastel category bg shows */
+.dark .tech-day-view .event-card,
+.dark .tech-day-view .event-card.glass-card,
+.dark .tech-day-view .event-card.event-card-v8.glass-card,
+.dark .tech-day-view .event-card-v8.glass-card,
+.dark .tech-day-view .glass-card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Event content container for day view - consolidated rules */
+.tech-day-view .event-card .event-content {
+    position: static !important; /* Ensure corner anchors reference the card, not the inner content */
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--space-xs) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+    align-items: stretch !important; /* Ensure content stretches to full width */
+    justify-content: flex-start !important; /* Align content to start */
+    margin: 0 !important; /* Remove any default margins */
+    padding: 0 !important; /* Remove any default padding */
+    box-sizing: border-box !important; /* Ensure padding is included in width calculation */
+    overflow: visible !important; /* Ensure content is not clipped */
+}
+
+/* Align base info block flush with card padding in day view and set positioning context */
+.tech-day-view .event-card .event-card-basic-info {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    align-self: stretch !important;
+    position: relative !important; /* Make this the positioning context for absolutely positioned children */
+    gap: 2px !important; /* Reduce gap between title and logo for day view cards */
+    width: 100% !important; /* Ensure full width */
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important; /* Ensure padding is included in width calculation */
+    overflow: visible !important; /* Ensure content is not clipped */
+}
+
+/* Neutralize legacy arrow spacing rules in day view */
+.tech-day-view .event-card .button-content,
+.tech-day-view .event-card .arrow-icon {
+    margin: 0 !important;
+}
+
+/* Ensure learn-more-button inside arrow corner is properly positioned */
+.tech-day-view .event-card .event-arrow-corner .learn-more-button {
+    position: static !important; /* Don't create new positioning context */
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Position shiny text centered in the arrow corner container */
+.tech-day-view .event-card .event-arrow-corner .learn-more-shiny {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) scale(0.8) !important;
+    z-index: 10 !important;
+    pointer-events: none !important; /* Don't interfere with button clicks */
+}
+
+/* Ensure title reserves space equal to corner arrow in day view */
+.tech-day-view .event-card .event-title-section {
+    padding-right: 24px !important; /* Reserve space only for the arrow icon, not card padding */
+    padding-left: 0 !important; /* Ensure no left padding */
+    padding-top: 0 !important; /* Ensure no top padding */
+    padding-bottom: 0 !important; /* Ensure no bottom padding */
+    position: static !important; /* Override relative positioning to prevent new positioning context */
+    margin: 0 !important; /* Remove any margins that might interfere */
+    z-index: 1 !important; /* Lower z-index than arrow */
+    display: block !important; /* Simple block display */
+    width: calc(100% - 24px) !important; /* Take full width minus arrow space */
+    box-sizing: border-box !important; /* Include padding in width calculation */
+    overflow: visible !important; /* Don't clip content */
+    height: auto !important; /* Allow natural height */
+    min-height: 0 !important; /* Remove any minimum height */
+    max-height: none !important; /* Remove any maximum height */
+    float: left !important; /* Float to the left to make room for arrow */
+}
+
+/* Event title styling - comprehensive override for day view */
+.tech-day-view .event-card .event-title {
+    font-size: 1.05rem !important; /* Larger than month for more room */
+    font-weight: 700 !important; /* Keep month style weight */
+    color: var(--category-title-color, var(--text-on-pastel));
+    margin: 0 !important;
+    padding: 0 !important; /* Remove any padding that might interfere */
+    line-height: 1.2 !important;
+    /* Allow text wrapping for long titles */
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    /* Allow up to 3 lines for day view */
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    position: static !important; /* Ensure no positioning interference */
+    z-index: 1 !important; /* Lower than arrow */
+    width: 100% !important; /* Take full width */
+    box-sizing: border-box !important; /* Include padding in width calculation */
+    height: auto !important; /* Allow natural height */
+    min-height: 0 !important; /* Remove any minimum height */
+    max-height: none !important; /* Remove any maximum height */
+    background: transparent !important; /* Ensure no background color */
+    border: none !important; /* Remove any borders */
+}
+
+/* Event title section - no longer needs flex layout */
+.event-title-section {
+    display: block;
+}
+
+/* Event tags section */
+.event-tags-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v8-space-xs);
+    margin-top: var(--v8-space-sm);
+}
+
+.event-tag-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px var(--v8-space-sm);
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    backdrop-filter: blur(6px);
+    width: fit-content;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tag-category {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.6rem;
+}
+
+.tag-separator {
+    color: var(--text-secondary-on-pastel);
+    opacity: 0.7;
+    font-weight: bold;
+    margin: 0 2px;
+}
+
+.tag-name {
+    color: var(--text-on-pastel);
+    font-weight: 600;
+    font-size: 0.65rem;
+}
+
+/* Session type display (replaces category badge) */
+.event-session-type {
+    display: inline-block;
+    padding: 1px 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.5rem;
+    font-weight: 600;
+    color: var(--text-on-pastel);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Week view specific styling for smaller category pills */
+.tech-day-view .event-card .event-session-type {
+    font-size: 0.5rem !important;
+    padding: 1px 6px !important;
+    border-radius: 8px !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* New separated category and tag pills */
+.event-tags-row {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping to new line */
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.event-category-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 12px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--text-on-pastel);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.event-tag-name-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--text-on-pastel);
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Event top section with session type and logo */
+.event-top-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--v8-space-xs);
+    margin-bottom: var(--v8-space-xs);
+}
+
+.event-organizer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+}
+
+.organizer-logo-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Event info container for location and organizer */
+.event-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.event-location-text,
+.event-organizer-text {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    color: var(--text-on-pastel);
+}
+
+
+/* Event duration styling removed - duration no longer shown in cards */
+
+/* Event location styling */
+.tech-day-view .event-card .event-location {
+    font-size: 0.65rem !important;
+    color: var(--text-on-pastel) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+/* Event organizer styling */
+.tech-day-view .event-card .event-organizer {
+    font-size: 0.65rem !important;
+    color: var(--text-on-pastel) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+/* Remove left margin for compact cards to shift content to left edge */
+.tech-day-view .event-card[data-span="1"],
+.tech-day-view .event-card[data-span="2"] {
+    margin-left: 0 !important;
+    margin-right: 4px;
+}
+
+/* Move event title to left edge of padding for compact cards */
+.tech-day-view .event-card[data-span="1"] .event-title-section,
+.tech-day-view .event-card[data-span="2"] .event-title-section {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Time-related styles removed - time no longer shown in cards */
+
+/* Adjust venue location and event-info styling for extra large day view cards */
+.tech-day-view .event-card[data-span-gt-8] .event-location,
+.tech-day-view .event-card[data-span-gt-8] .event-organizer {
+    font-weight: 400 !important; /* Remove boldness */
+    color: var(--text-on-pastel) !important; /* Dynamic color based on theme */
+}
+
+/* Fix event description color for extra large day view cards */
+.tech-day-view .event-card[data-span-gt-8] .event-description {
+    color: var(--text-on-pastel) !important; /* Dynamic color based on theme */
+}
+
+/* Ensure consistent styling for large day view cards (data-span="8") */
+.tech-day-view .event-card[data-span="8"] .event-description {
+    color: var(--text-on-pastel) !important; /* Dynamic color based on theme */
+    font-weight: 500 !important; /* Consistent font weight */
+}
+
+/* Time-related styles removed - time no longer shown in cards */
+
+/* Duration-related styles removed - duration no longer shown in cards */
+
+/* Transform styles for extra large day view cards */
+.tech-day-view .event-card[data-span-gt-8] .event-day-dots {
+    transform: translate(0, 15px) !important; /* Move dots down 15px */
+}
+
+.tech-day-view .event-card[data-span-gt-8] .event-arrow-corner {
+    transform: translate(-10px, 4px) !important; /* Move arrow left 10px and down 4px */
+}
+
+/* Shift event-dots position for medium day view cards */
+.tech-day-view .event-card[data-span="5"] .event-day-dots,
+.tech-day-view .event-card[data-span="6"] .event-day-dots {
+    transform: translate(0, 12px) !important;
+}
+
+/* Shift event-arrow-corner position for medium day view cards */
+.tech-day-view .event-card[data-span="5"] .event-arrow-corner,
+.tech-day-view .event-card[data-span="6"] .event-arrow-corner {
+    transform: translate(7px, -40px) !important;
+}
+
+/* Day view specific event card content adjustments */
+.tech-day-view .event-card .event-title {
+    margin-bottom: 0.25rem;
+    /* Allow natural text wrapping in day view */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Optimize spacing for daily view without tags */
+.tech-day-view .event-card .event-content {
+    /* Reduce gap since tags are removed */
+    gap: 0.25rem;
+}
+
+/* Adjust title spacing for cleaner daily view */
+.tech-day-view .event-card .event-title-section {
+    margin-bottom: 0.125rem;
+}
+
+.tech-day-view .event-card[data-span-gt-4] .event-title { 
+    /* Allow more generous wrapping for larger cards */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.tech-day-view .event-card[data-span-gt-8] .event-title { 
+    /* Allow maximum text display for very large cards */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Time-related styles removed - time no longer shown in cards */
+
+/* Day view event organizer */
+.tech-day-view .event-card .event-organizer { 
+    margin-top: 0.25rem; 
+}
+
+/* Day view event metadata */
+.tech-day-view .event-card .event-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: auto;
+    overflow: hidden !important;
+    max-width: 100% !important;
+}
+
+/* Day view event tags - hide tags section for cleaner daily view (overridden by specific rules below) */
+.tech-day-view .event-card .event-tags-section {
+    display: none !important;
+}
+
+/* Show event tags for medium+ cards in day view */
+.tech-day-view .event-card[data-span="5"] .event-tags-section,
+.tech-day-view .event-card[data-span="6"] .event-tags-section,
+.tech-day-view .event-card[data-span="7"] .event-tags-section,
+.tech-day-view .event-card[data-span="8"] .event-tags-section,
+.tech-day-view .event-card[data-span-gt-8] .event-tags-section {
+    display: flex !important;
+    margin-top: 0.25rem !important; /* Reduce gap between title and tags */
+}
+
+/* Day view event tags - fallback styling if tags are shown */
+.tech-day-view .event-card .event-tags {
+    display: flex;
+    align-items: flex-start; /* Align to top for better multi-line appearance */
+    gap: 0.125rem;
+    margin-top: auto;
+    overflow: hidden;
+    max-height: 3em !important; /* Allow more height for wrapped content */
+    flex-wrap: wrap;
+    align-content: flex-start; /* Pack items to the start */
+}
+
+.tech-day-view .event-card .event-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.0625rem 0.375rem;
+    overflow: hidden;
+    font-size: 0.625rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100px; /* Slightly increased for better readability */
+    border-radius: 9999px;
+    flex-shrink: 1;
+    flex-basis: auto; /* Allow natural sizing */
+}
+
+/* Tag variations for day view */
+.tech-day-view .event-card .event-tag.tech {
+    background: var(--background-tertiary, #f1f5f9);
+    color: var(--foreground-secondary, #475569);
+}
+
+.tech-day-view .event-card.live .event-tag.tech {
+    background: var(--background-secondary-inverse, #374151);
+    color: var(--foreground-tertiary-inverse, #d1d5db);
+}
+
+.tech-day-view .event-card .event-tag.live {
+    font-weight: 600;
+    background: var(--success, #10b981);
+    color: var(--foreground-inverse, #ffffff);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.tech-day-view .event-card .event-tag.duration {
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--accent-primary-light, #dbeafe);
+    color: var(--accent-primary, #3b82f6);
+}
+
+.tech-day-view .event-card.live .event-tag.duration {
+    background: var(--background-secondary-inverse, #374151);
+    color: var(--accent-primary-light, #93c5fd);
+}
+
+/* ===================================
+   5. INDICATORS & ICONS
+   =================================== */
+
+/* Tracking indicator */
+.tech-day-view .event-card .tracking-indicator {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-primary, #3b82f6);
+    border-radius: 50%;
+}
+
+/* Virtual event icon */
+.tech-day-view .event-card .virtual-icon {
+    color: var(--accent-primary, #3b82f6);
+    flex-shrink: 0;
+}
+
+.tech-day-view .event-card.live .virtual-icon {
+    color: var(--accent-primary-light, #60a5fa);
+}
+
+/* ===================================
+   6. SIDEBARS
+   =================================== */
+
+/* Main content area */
+.main-calendar-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Event sidebar */
+.event-sidebar {
+    width: 384px;
+    overflow-y: auto;
+    background: var(--background-main, #ffffff);
+    border-left: 1px solid var(--border-default, #d1d5db);
+}
+
+/* Sidebar header */
+.sidebar-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+/* Sidebar close button */
+.sidebar-close {
+    padding: 0.25rem;
+    color: var(--foreground-tertiary, #9ca3af);
+    border-radius: 4px;
+    transition: colors 0.2s;
+}
+
+.sidebar-close:hover {
+    background: var(--background-tertiary, #f8fafc);
+    color: var(--foreground-secondary, #6b7280);
+}
+
+/* Sidebar sections */
+.sidebar-section {
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-section-title {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--foreground-primary, #1e293b);
+}
+
+/* Sidebar action buttons */
+.sidebar-action-button {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sidebar-action-button.primary {
+    background: var(--accent-primary, #3b82f6);
+    color: var(--foreground-inverse, #ffffff);
+}
+
+.sidebar-action-button.primary:hover {
+    background: var(--accent-primary-hover, #2563eb);
+}
+
+.sidebar-action-button.secondary {
+    background: transparent;
+    color: var(--foreground-secondary, #64748b);
+    border: 1px solid var(--border-default, #d1d5db);
+}
+
+.sidebar-action-button.secondary:hover {
+    background: var(--background-tertiary, #f8fafc);
+}
+
+.sidebar-action-button.danger {
+    background: var(--background-tertiary, #fef2f2);
+    color: var(--error, #dc2626);
+}
+
+.sidebar-action-button.danger:hover {
+    background: var(--error-light, #fee2e2);
+}
+
+/* ===================================
+   7. ANIMATIONS
+   =================================== */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ===================================
+   8. CUSTOM SCROLLBAR
+   =================================== */
+
+.tech-day-view *::-webkit-scrollbar {
+    width: 6px;
+}
+
+.tech-day-view *::-webkit-scrollbar-track {
+    background: var(--background-tertiary, #f8fafc);
+}
+
+.tech-day-view *::-webkit-scrollbar-thumb {
+    background: var(--border-strong, #9ca3af);
+    border-radius: 3px;
+}
+
+.tech-day-view *::-webkit-scrollbar-thumb:hover {
+    background: var(--foreground-tertiary, #64748b);
+}
+
+/* ===================================
+   9. RESPONSIVE DESIGN
+   =================================== */
+
+/* Tablet breakpoint */
+@media (max-width: 1024px) {
+    .tech-day-view-grid-container { 
+        min-width: 600px; 
+        grid-template-rows: repeat(48, 35px); /* Increased proportionally */
+    }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+    .tech-day-view-grid-container { 
+        min-width: 400px; 
+        grid-template-rows: repeat(48, 30px); /* Increased proportionally */
+    }
+    
+    .category-header { 
+        padding: 0.75rem; 
+    }
+    
+    .category-title { 
+        font-size: 0.8rem; 
+        flex-direction: column; 
+        gap: 0.125rem; 
+    }
+}
+

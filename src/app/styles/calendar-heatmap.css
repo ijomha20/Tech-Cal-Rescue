@@ -1,0 +1,61 @@
+/* ===================================
+   CALENDAR HEATMAP STYLES
+   =================================== */
+
+/* Event Heatmap Styles - Traditional Calendar */
+
+.calendar-heatmap {
+    width: 100%;
+    font-family: var(--font-sans);
+}
+
+/* Removed legacy event density classes */
+
+/* Removed legacy selected/today overrides tied to old yellow/blue scheme */
+
+.calendar-heatmap .grid {
+    display: grid;
+    gap: 1px;
+}
+
+.calendar-heatmap .aspect-square {
+    aspect-ratio: 1;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 4px;
+}
+
+/* Responsive calendar sizing */
+@media (min-width: 1024px) {
+    .calendar-heatmap .aspect-square {
+        min-width: 32px;
+        min-height: 32px;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .calendar-heatmap .aspect-square {
+        min-width: 20px;
+        min-height: 20px;
+        font-size: 0.75rem;
+    }
+    
+    .calendar-heatmap {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-heatmap .aspect-square {
+        min-width: 16px;
+        min-height: 16px;
+        font-size: 0.625rem;
+    }
+    
+    .calendar-heatmap {
+        font-size: 0.625rem;
+    }
+}
+
+/* Removed legacy FullCalendar mini calendar styles */

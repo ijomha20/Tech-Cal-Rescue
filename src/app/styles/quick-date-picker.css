@@ -1,0 +1,179 @@
+/* ==========================================================================
+   QUICK DATE PICKER (Premium/Linear Style)
+   ========================================================================== */
+
+.quick-date-picker-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: quickDatePickerFadeIn 0.2s ease-out;
+}
+
+@keyframes quickDatePickerFadeIn {
+    from { opacity: 0; backdrop-filter: blur(0px); }
+    to { opacity: 1; backdrop-filter: blur(4px); }
+}
+
+.quick-date-picker {
+    --qdp-bg: var(--background-secondary);
+    --qdp-bg-top: color-mix(in srgb, var(--background-elevated) 72%, var(--background-secondary));
+    --qdp-border: var(--border-default);
+    --qdp-border-strong: var(--border-strong);
+    --qdp-text-primary: var(--foreground-primary);
+    --qdp-text-secondary: var(--foreground-secondary);
+    --qdp-text-muted: var(--foreground-tertiary);
+    --qdp-hover-bg: var(--background-tertiary);
+    --qdp-accent: #5e6ad2;
+    --qdp-accent-hover: #4c58b5;
+    --qdp-accent-soft: rgba(94, 106, 210, 0.1);
+    --qdp-accent-text: var(--calendar-selection-text);
+    --qdp-danger: var(--error);
+
+    background: linear-gradient(180deg, var(--qdp-bg-top) 0%, var(--qdp-bg) 100%);
+    border-radius: 8px; /* Tighter corners */
+    box-shadow:
+        0 0 0 1px var(--qdp-border),
+        var(--shadow-xl);
+    width: 100%;
+    max-width: 680px; /* Slightly more compact */
+    max-height: 80vh;
+    overflow: hidden;
+    animation: quickDatePickerSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: var(--qdp-text-primary);
+    font-family: var(--font-sans);
+}
+
+@keyframes quickDatePickerSlideIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.quick-date-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Adjusted to allow center title if needed, or close button placement */
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid transparent; /* Removed divider */
+}
+
+.quick-date-picker-close {
+    padding: 0.25rem;
+    color: var(--qdp-text-secondary);
+    border-radius: 4px;
+    transition: all 0.1s ease;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quick-date-picker-close:hover {
+    color: var(--qdp-text-primary);
+    background: var(--qdp-hover-bg);
+}
+
+.quick-date-picker-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--qdp-text-secondary);
+    margin: 0;
+    letter-spacing: 0.01em;
+}
+
+.quick-date-content {
+    /* Increased top padding for breathing room */
+    padding: 1.5rem 1.25rem 1rem 1.25rem;
+    display: block;
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.quick-date-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.quick-date-calendar {
+    width: 100%;
+}
+
+/* Footer Actions */
+/* Actions Container - Align Right, Compact */
+.quick-date-picker-actions {
+    display: flex;
+    justify-content: flex-end; /* Push to right */
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: none;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.quick-date-picker-cancel {
+    display: none; /* Hidden as per request */
+}
+
+.quick-date-picker-confirm {
+    flex: 0 0 auto; /* Do not expand */
+    min-width: 80px;
+    padding: 6px 16px;
+    background: var(--qdp-accent);
+    border: none;
+    border-radius: 6px; /* Slightly smoother */
+    color: var(--qdp-accent-text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-date-picker-confirm:hover:not(:disabled) {
+    background: var(--qdp-accent-hover);
+    transform: translateY(-1px);
+}
+
+.quick-date-picker-confirm:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--qdp-hover-bg);
+    color: var(--qdp-text-secondary);
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* Calendar Heatmap Overrides for consistency inside Picker */
+.quick-date-picker .calendar-heatmap {
+    --ch-text-primary: var(--qdp-text-primary);
+    --ch-text-secondary: var(--qdp-text-secondary);
+    --ch-accent: var(--qdp-accent);
+    --ch-selection-soft: var(--qdp-accent-soft);
+    --ch-selection-soft-text: var(--qdp-text-primary);
+    --ch-selection: var(--qdp-accent);
+    --ch-selection-text: var(--qdp-accent-text);
+    --ch-selection-shadow: var(--shadow-sm);
+    --ch-dot-strong: var(--qdp-accent);
+    --ch-dot-muted: var(--qdp-text-muted);
+}
+
+@media (max-width: 640px) {
+    .quick-date-picker-actions { justify-content: stretch; }
+    .quick-date-picker-confirm { flex: 1; }
+}

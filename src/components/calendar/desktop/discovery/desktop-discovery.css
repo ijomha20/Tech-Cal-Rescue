@@ -1,0 +1,139 @@
+/* Desktop Discovery Styles */
+.desktop-discovery-view {
+  @apply w-full;
+}
+
+.discovery-header {
+  @apply mb-8 text-center;
+}
+
+.discovery-title-section {
+  @apply max-w-2xl mx-auto;
+}
+
+.discovery-title {
+  @apply text-3xl font-bold text-foreground mb-2;
+}
+
+.discovery-subtitle {
+  @apply text-lg text-muted-foreground;
+}
+
+/* Desktop Grid Layout - V2 Bento */
+.discovery-grid-v2 {
+  @apply space-y-8 w-full;
+  /* Consistent 32px spacing between sections aligned to 8pt grid */
+}
+
+/* Legacy grid styles - kept for backwards compatibility */
+.discovery-grid {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-8;
+}
+
+.discovery-primary {
+  @apply lg:col-span-2 space-y-8;
+}
+
+.discovery-secondary {
+  @apply lg:col-span-1 space-y-8;
+}
+
+.discovery-section-wrapper {
+  @apply p-0;
+  /* Remove borders and background - let cards be the focus */
+}
+
+/* Desktop-specific section styles - Legacy */
+.desktop-for-you .discovery-cards-container {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.desktop-trending .discovery-cards-container {
+  @apply space-y-4;
+}
+
+.desktop-trending .featured-trending {
+  @apply mb-6;
+}
+
+.desktop-trending .trending-list {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.desktop-new .discovery-cards-container {
+  @apply space-y-3;
+}
+
+.desktop-quick-wins .discovery-cards-container {
+  @apply space-y-3;
+}
+
+/* Desktop Bento Grid Sections - V2 */
+.desktop-for-you .bento-grid,
+.desktop-explore-more .bento-grid {
+  @apply w-full;
+}
+
+/* Desktop discovery cards */
+.desktop-discovery-view .discovery-card {
+  @apply hover:shadow-md transition-shadow duration-200;
+}
+
+.desktop-discovery-view .discovery-card.featured {
+  @apply md:col-span-2;
+}
+
+/* Empty state */
+.discovery-empty-state {
+  @apply flex items-center justify-center py-16;
+}
+
+.empty-content {
+  @apply text-center;
+}
+
+.empty-content h3 {
+  @apply text-xl font-semibold text-foreground mb-2;
+}
+
+.empty-content p {
+  @apply text-muted-foreground;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .discovery-grid {
+    @apply grid-cols-1;
+  }
+  
+  .discovery-primary {
+    @apply col-span-1;
+  }
+  
+  .discovery-secondary {
+    @apply col-span-1;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-discovery-view {
+    @apply p-4;
+  }
+  
+  .discovery-header {
+    @apply mb-6;
+  }
+  
+  .discovery-title {
+    @apply text-2xl;
+  }
+  
+  .discovery-subtitle {
+    @apply text-base;
+  }
+  
+  .discovery-section-wrapper {
+    @apply p-4;
+  }
+}
+

@@ -1,0 +1,115 @@
+/* Month Day Popover Styles */
+
+.month-day-popover {
+    background: var(--background-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    min-width: 280px;
+    max-width: 400px;
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.month-day-popover-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.month-day-popover-title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--foreground-primary);
+    white-space: nowrap;
+}
+
+.month-day-popover-close {
+    background: none;
+    border: none;
+    color: var(--foreground-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.month-day-popover-close:hover {
+    background: var(--background-tertiary);
+    color: var(--foreground-primary);
+}
+
+.month-day-popover-content {
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.month-day-popover-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--foreground-tertiary);
+    font-size: 0.875rem;
+}
+
+.month-day-popover-events {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.month-day-popover-event {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: inherit;
+    width: 100%;
+}
+
+.month-day-popover-event:not(:last-child) {
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.month-day-popover-event .month-inline-event {
+    border-radius: 0;
+    width: 100%;
+    padding: 8px 16px;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.month-day-popover-event .month-inline-event:hover {
+    background-color: var(--background-tertiary);
+}
+
+/* Scrollbar styling */
+.month-day-popover-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.month-day-popover-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.month-day-popover-content::-webkit-scrollbar-thumb {
+    background: var(--border-default);
+    border-radius: 3px;
+}
+
+.month-day-popover-content::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+}

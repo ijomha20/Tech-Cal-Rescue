@@ -1,0 +1,1014 @@
+/* Enhanced Features Grid - 2025 Design Trends */
+/* (Design system variables are imported from globals.css) */
+
+:root {
+    /* Consistent gradients based on hero section colors */
+    --gradient-warm: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+    --gradient-primary: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+    --gradient-secondary: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+    --gradient-accent: linear-gradient(110deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+    
+    /* Layered Shadows - Purple Theme */
+    --shadow-enhanced: 
+        0 1px 3px rgba(6, 0, 16, 0.12),
+        0 1px 2px rgba(6, 0, 16, 0.24);
+    --shadow-hover: 
+        0 4px 14px rgba(6, 0, 16, 0.25),
+        0 2px 8px rgba(11, 16, 32, 0.3),
+        0 1px 3px rgba(11, 16, 32, 0.2);
+    --shadow-dramatic: 
+        0 10px 40px rgba(6, 0, 16, 0.35),
+        0 4px 16px rgba(11, 16, 32, 0.35),
+        0 2px 8px rgba(6, 0, 16, 0.25);
+}
+
+/* Enhanced Features Section */
+.features-enhanced {
+    padding: 72px 0;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    background: transparent;
+    min-height: 100vh;
+    margin-top: 0;
+    color: var(--landing-text-primary);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Dark mode features section background */
+.dark .features-enhanced,
+html.dark .features-enhanced {
+    background: #08090a;
+}
+
+/* Sticky two-column layout */
+.features-sticky .features-sticky-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    padding: 0 var(--space-12);
+}
+
+@media (min-width: 1024px) {
+    .features-sticky .features-sticky-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: var(--space-16);
+        padding: 0 var(--space-6);
+    }
+}
+
+@media (min-width: 768px) {
+    .features-sticky .features-sticky-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        gap: var(--space-16);
+        padding: 0 var(--space-6);
+    }
+}
+
+@media (max-width: 640px) {
+    .features-sticky .features-sticky-grid {
+        padding: 0 var(--space-5);
+    }
+}
+
+@media (max-width: 480px) {
+    .features-sticky .features-sticky-grid {
+        padding: 0 var(--space-4);
+    }
+}
+
+@media (max-width: 360px) {
+    .features-sticky .features-sticky-grid {
+        padding: 0 var(--space-3);
+    }
+}
+
+.features-sticky .features-left {
+    position: relative;
+}
+
+@media (min-width: 1024px) {
+    .features-sticky .features-left {
+        position: sticky;
+        top: 24vh;
+        align-self: start;
+    }
+}
+
+.features-tagline {
+    margin-bottom: var(--space-3);
+    font-weight: 600;
+}
+
+.features-sticky .features-right {
+    position: relative;
+}
+
+.feature-sticky-card {
+    position: sticky;
+    top: 24vh;
+    margin-bottom: var(--space-6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, #020202 0%, #0d0d0d 50%, #020202 100%);
+    padding: var(--space-8);
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.12),
+        0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+:root:not(.dark) .feature-sticky-card {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.feature-sticky-icon { 
+    margin-bottom: var(--space-4);
+}
+
+/* Subtle section background pattern aligned with hero */
+.features-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: none;
+    background-size: 24px 24px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Features Header Styles */
+.features-header {
+    text-align: center;
+    margin-bottom: var(--space-16);
+}
+
+.features-title {
+    font-family: var(--font-dm-sans);
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+    color: var(--foreground-primary);
+    letter-spacing: -0.03em;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+.features-subtitle {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    color: var(--foreground-secondary);
+    max-width: 600px;
+    margin: 0;
+    line-height: 1.65;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* Enhanced Bento Grid */
+.bento-grid-enhanced {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--space-6);
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .bento-grid-enhanced {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: minmax(200px, auto); /* Slightly increased for better proportions */
+        gap: var(--space-4);
+    }
+}
+
+@media (min-width: 1024px) {
+    .bento-grid-enhanced {
+        grid-auto-rows: minmax(240px, auto); /* Even better proportions on larger screens */
+        gap: var(--space-6);
+    }
+}
+
+/* Enhanced Bento Cards */
+.bento-card-enhanced {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(20, 25, 45, 0.8) 0%, rgba(30, 35, 55, 0.9) 50%, rgba(20, 25, 45, 0.8) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        var(--shadow-enhanced), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    min-height: 200px;
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    will-change: transform, box-shadow;
+}
+
+/* Light mode bento cards */
+:root:not(.dark) .bento-card-enhanced {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.08),
+        0 1px 2px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Card Background Patterns */
+.card-pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.02) 1px, transparent 0),
+        radial-gradient(circle at 8px 8px, rgba(139, 92, 246, 0.05) 1px, transparent 0);
+    background-size: 16px 16px, 24px 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Card Gradient Overlays */
+.card-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-secondary);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hero Feature Gradient */
+.hero-feature .card-gradient {
+    background: var(--gradient-primary);
+}
+
+/* Wide Feature Gradient */
+.wide-feature .card-gradient {
+    background: var(--gradient-primary);
+}
+
+/* Staggered Animation */
+.slide-in-stagger.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Enhanced Hover States */
+.bento-card-enhanced:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 
+        var(--shadow-dramatic), 
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, rgba(35, 40, 60, 0.9) 0%, rgba(45, 50, 70, 0.95) 50%, rgba(35, 40, 60, 0.9) 100%);
+}
+
+/* Light mode hover state */
+:root:not(.dark) .bento-card-enhanced:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f8fafc 100%);
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.12),
+        0 4px 16px rgba(0, 0, 0, 0.08),
+        0 2px 8px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.bento-card-enhanced:hover .card-pattern {
+    opacity: 1;
+}
+
+.bento-card-enhanced:hover .card-gradient {
+    opacity: 0.1;
+}
+
+.hero-feature:hover .card-gradient {
+    opacity: 0.15;
+}
+
+.wide-feature:hover .card-gradient {
+    opacity: 0.08;
+}
+
+.bento-card-enhanced:hover:nth-child(odd) {
+    transform: translateY(-8px) scale(1.02) rotate(0deg);
+}
+
+.bento-card-enhanced:hover:nth-child(even) {
+    transform: translateY(-8px) scale(1.02) rotate(0deg);
+}
+
+/* Enhanced Content Container */
+.bento-card-content-enhanced {
+    position: relative;
+    z-index: 10;
+    padding: var(--space-8);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Enhanced Feature Icon */
+.feature-icon-enhanced {
+    margin-bottom: var(--space-6);
+    position: relative;
+}
+
+.icon-wrapper {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(25, 30, 50, 0.8) 0%, rgba(35, 40, 60, 0.9) 100%);
+    color: var(--landing-text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Light mode icon wrapper */
+:root:not(.dark) .icon-wrapper {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Icon gradient overlay */
+.icon-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--landing-primary) 0%, var(--landing-secondary) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.icon-wrapper > * {
+    position: relative;
+    z-index: 1;
+}
+
+.bento-card-enhanced:hover .icon-wrapper {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, rgba(40, 45, 65, 0.9) 0%, rgba(50, 55, 75, 0.95) 100%);
+    color: var(--landing-text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        var(--shadow-hover),
+        0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.bento-card-enhanced:hover .icon-wrapper::before {
+    opacity: 0.2;
+}
+
+/* Enhanced Typography */
+.feature-title-enhanced {
+    font-family: var(--font-dm-sans);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--foreground-primary);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.015em;
+    transition: all 0.3s ease;
+    line-height: 1.3;
+}
+
+.hero-feature .feature-title-enhanced {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-6);
+}
+
+.bento-card-enhanced:hover .feature-title-enhanced {
+    color: var(--foreground-primary);
+    transform: translateY(-1px);
+}
+
+.feature-description-enhanced {
+    font-family: var(--font-sans);
+    color: var(--foreground-secondary);
+    line-height: 1.65;
+    font-size: 0.95rem;
+    flex: 1;
+    transition: all 0.3s ease;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+/* Light mode feature description */
+:root:not(.dark) .feature-description-enhanced,
+.light .feature-description-enhanced,
+html.light .feature-description-enhanced {
+    color: var(--foreground-secondary);
+}
+
+.hero-feature .feature-description-enhanced {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.bento-card-enhanced:hover .feature-description-enhanced {
+    color: var(--foreground-primary);
+}
+
+/* Progress Ring for Secondary Features */
+.progress-ring {
+    position: absolute;
+    top: var(--space-6);
+    right: var(--space-6);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bento-card-enhanced:hover .progress-ring {
+    opacity: 1;
+    transform: scale(0.95);
+}
+
+.progress-svg {
+    transform: rotate(-90deg);
+}
+
+.progress-bar {
+    stroke: var(--accent-primary);
+    animation: progress-animation 2s ease-in-out infinite;
+}
+
+@keyframes progress-animation {
+    0% { stroke-dashoffset: 113; }
+    50% { stroke-dashoffset: 28; }
+    100% { stroke-dashoffset: 113; }
+}
+
+/* Enhanced Magnetic Arrow */
+.bento-arrow-enhanced {
+    position: absolute;
+    top: var(--space-6);
+    right: var(--space-6);
+    opacity: 0;
+    transform: translateX(8px) scale(0.8);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 15;
+}
+
+.bento-card-enhanced:hover .bento-arrow-enhanced {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+.arrow-container {
+    width: 36px;
+    height: 36px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-enhanced);
+}
+
+/* Light mode arrow container */
+:root:not(.dark) .arrow-container,
+.light .arrow-container,
+html.light .arrow-container {
+    color: #1a1a1a;
+}
+
+.bento-card-enhanced:hover .arrow-container {
+    transform: scale(1.05);
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Progressive rings appear on different features */
+.wide-feature .progress-ring,
+.tall-feature .progress-ring {
+    display: block;
+}
+
+.regular-feature .progress-ring {
+    display: none;
+}
+
+/* Animation classes for Intersection Observer */
+.fade-in,
+.slide-in-left,
+.slide-in-right {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide-in-left {
+    transform: translateX(-32px);
+}
+
+.slide-in-right {
+    transform: translateX(32px);
+}
+
+.fade-in.visible,
+.slide-in-left.visible,
+.slide-in-right.visible {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+}
+
+/* Mobile-optimized card styles */
+.bento-card-enhanced.mobile-optimized {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.bento-card-enhanced.mobile-optimized:active {
+    transform: translateY(-2px) scale(0.98);
+    transition: transform 0.1s ease;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 1440px) {
+    .features-sticky {
+        padding: var(--space-24) var(--space-12);
+    }
+    
+    .features-sticky-grid {
+        gap: var(--space-14);
+    }
+}
+
+@media (max-width: 1200px) {
+    .features-sticky {
+        padding: var(--space-20) var(--space-10);
+    }
+    
+    .features-sticky-grid {
+        gap: var(--space-12);
+    }
+    
+    .feature-sticky-card {
+        padding: var(--space-6);
+    }
+}
+
+@media (max-width: 1024px) {
+    .features-sticky {
+        padding: var(--space-18) var(--space-8);
+    }
+    
+    .features-sticky-grid {
+        gap: var(--space-10);
+    }
+    
+    .feature-sticky-card {
+        padding: var(--space-5);
+    }
+    
+    .features-title {
+        font-size: clamp(2rem, 5vw, 2.5rem);
+    }
+    
+    .features-subtitle {
+        font-size: 1rem;
+    }
+
+    .features-enhanced {
+        min-height: auto;
+    }
+
+    .features-sticky .features-left {
+        position: static;
+        top: auto;
+    }
+
+    .feature-sticky-card {
+        position: static;
+        top: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .features-sticky {
+        padding: var(--space-16) var(--space-6);
+    }
+    
+    .features-sticky-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+    
+    .feature-sticky-card {
+        position: static;
+        margin-bottom: var(--space-4);
+        padding: var(--space-4);
+    }
+    
+    .features-title {
+        font-size: clamp(1.75rem, 6vw, 2.25rem);
+        margin-bottom: var(--space-4);
+    }
+    
+    .features-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: var(--space-6);
+    }
+}
+
+@media (max-width: 640px) {
+    .features-sticky {
+        padding: var(--space-14) var(--space-5);
+    }
+    
+    .features-sticky-grid {
+        gap: var(--space-6);
+    }
+    
+    .feature-sticky-card {
+        padding: var(--space-3);
+    }
+    
+    .features-title {
+        font-size: clamp(1.5rem, 7vw, 2rem);
+    }
+    
+    .features-subtitle {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-sticky {
+        padding: var(--space-12) var(--space-4);
+    }
+    
+    .features-sticky-grid {
+        gap: var(--space-4);
+    }
+    
+    .feature-sticky-card {
+        padding: var(--space-2);
+    }
+    
+    .features-title {
+        font-size: clamp(1.25rem, 8vw, 1.75rem);
+    }
+    
+    .features-subtitle {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .features-sticky {
+        padding: var(--space-10) var(--space-3);
+    }
+    
+    .features-sticky-grid {
+        gap: var(--space-3);
+    }
+    
+    .feature-sticky-card {
+        padding: var(--space-1);
+    }
+    
+    .features-title {
+        font-size: clamp(1.125rem, 9vw, 1.5rem);
+    }
+    
+    .features-subtitle {
+        font-size: 0.8rem;
+    }
+}
+
+/* Legacy Bento Grid Responsiveness (for backward compatibility) */
+@media (max-width: 1200px) {
+    .features-enhanced {
+        padding: var(--space-20) var(--space-8);
+    }
+    
+    .bento-grid-enhanced {
+        gap: var(--space-5);
+    }
+    
+    .bento-card-enhanced {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .features-enhanced {
+        padding: var(--space-18) var(--space-7);
+    }
+    
+    .bento-grid-enhanced {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-4);
+    }
+    
+    .bento-card-enhanced {
+        min-height: 200px;
+    }
+    
+    .hero-feature {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+    
+    .wide-feature {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .features-enhanced {
+        padding: var(--space-16) var(--space-6);
+    }
+    
+    .bento-grid-enhanced {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+    
+    .bento-card-enhanced {
+        min-height: 180px;
+    }
+    
+    .bento-card-content-enhanced {
+        padding: var(--space-6);
+    }
+    
+    .hero-feature .bento-card-content-enhanced {
+        padding: var(--space-8);
+    }
+    
+    .wide-feature .bento-card-content-enhanced {
+        padding: var(--space-8);
+    }
+
+    .regular-feature .bento-card-content-enhanced {
+        padding: var(--space-6);
+    }
+
+    .icon-wrapper {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+    }
+    
+    .hero-feature .icon-wrapper {
+        width: 64px;
+        height: 64px;
+        font-size: 1.75rem;
+    }
+    
+    .feature-title-enhanced {
+        font-size: 1.1rem;
+    }
+    
+    .hero-feature .feature-title-enhanced {
+        font-size: 1.5rem;
+    }
+    
+    .feature-description-enhanced {
+        font-size: 0.9rem;
+    }
+
+    /* Mobile stacking maintains visual relationships */
+    .bento-card-enhanced:nth-child(1) {
+        order: 1; /* Hero feature first */
+    }
+    
+    .bento-card-enhanced:nth-child(2) {
+        order: 2; /* Important secondary feature */
+    }
+    
+    .bento-card-enhanced:nth-child(3) {
+        order: 3; /* Tall feature becomes regular */
+    }
+}
+
+/* Tablet-specific optimizations */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .bento-grid-enhanced {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-5);
+    }
+    
+    .hero-feature {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+    
+    .wide-feature {
+        grid-column: 1 / -1;
+    }
+    
+    .bento-card-enhanced {
+        min-height: 200px;
+    }
+}
+
+@media (max-width: 640px) {
+    .features-enhanced {
+        padding: var(--space-14) var(--space-5);
+    }
+    
+    .bento-grid-enhanced {
+        gap: var(--space-3);
+    }
+    
+    .bento-card-enhanced {
+        min-height: 160px;
+    }
+    
+    .bento-card-content-enhanced {
+        padding: var(--space-5);
+    }
+    
+    .hero-feature .bento-card-content-enhanced {
+        padding: var(--space-6);
+    }
+    
+    .icon-wrapper {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+    }
+    
+    .hero-feature .icon-wrapper {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+    }
+    
+    .feature-title-enhanced {
+        font-size: 1rem;
+    }
+    
+    .hero-feature .feature-title-enhanced {
+        font-size: 1.3rem;
+    }
+    
+    .feature-description-enhanced {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-enhanced {
+        padding: var(--space-12) var(--space-4);
+    }
+    
+    .bento-grid-enhanced {
+        gap: var(--space-3);
+    }
+    
+    .bento-card-enhanced {
+        min-height: 140px;
+        border-radius: 12px;
+    }
+    
+    .bento-card-content-enhanced {
+        padding: var(--space-4);
+    }
+    
+    .hero-feature .bento-card-content-enhanced {
+        padding: var(--space-6);
+        justify-content: center; /* Center content in the large card */
+    }
+    
+    .icon-wrapper {
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+    }
+    
+    .hero-feature .icon-wrapper {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+    }
+    
+    .feature-title-enhanced {
+        font-size: 0.95rem;
+    }
+    
+    .hero-feature .feature-title-enhanced {
+        font-size: 1.2rem;
+    }
+    
+    .feature-description-enhanced {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .features-enhanced {
+        padding: var(--space-10) var(--space-3);
+    }
+    
+    .bento-grid-enhanced {
+        gap: var(--space-2);
+    }
+    
+    .bento-card-enhanced {
+        min-height: 120px;
+    }
+    
+    .bento-card-content-enhanced {
+        padding: var(--space-3);
+    }
+    
+    .hero-feature .bento-card-content-enhanced {
+        padding: var(--space-5);
+    }
+    
+    .icon-wrapper {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+    }
+    
+    .hero-feature .icon-wrapper {
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+    }
+    
+    .feature-title-enhanced {
+        font-size: 0.9rem;
+    }
+    
+    .hero-feature .feature-title-enhanced {
+        font-size: 1.1rem;
+    }
+    
+    .feature-description-enhanced {
+        font-size: 0.75rem;
+    }
+    
+    .features-title {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        margin-bottom: var(--space-3);
+    }
+    
+    .features-subtitle {
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+}
+
+/* Performance optimizations */
+@media (prefers-reduced-motion: reduce) {
+    .bento-card-enhanced,
+    .icon-wrapper,
+    .bento-arrow-enhanced,
+    .progress-ring {
+        transition: none;
+    }
+    
+    .progress-bar {
+        animation: none;
+    }
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+    .card-pattern {
+        background-image: 
+            radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    }
+    
+    .features-enhanced::before {
+        background-image: 
+            radial-gradient(circle at 2px 2px, rgba(164, 120, 100, 0.25) 1px, transparent 0);
+    }
+}

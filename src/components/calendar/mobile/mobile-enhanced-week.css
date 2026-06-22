@@ -1,0 +1,367 @@
+/* Mobile Enhanced Week View Styles */
+.mobile-enhanced-week-view {
+  @apply flex flex-col h-full;
+  background: var(--background-main);
+  font-family: var(--font-sans);
+}
+
+/* Week Navigation Header */
+.week-navigation {
+  @apply flex items-center justify-between px-4 py-3;
+  background: var(--background-main);
+  border-bottom: 1px solid var(--border-default);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-arrow {
+  @apply flex items-center justify-center w-10 h-10 rounded-full;
+  background: var(--background-secondary);
+  border: 1px solid var(--border-default);
+  color: var(--foreground-primary);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--background-tertiary);
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.current-period {
+  @apply text-lg font-semibold text-center;
+  color: var(--foreground-primary);
+  letter-spacing: 0.5px;
+  min-width: 120px;
+}
+
+/* Week Date Grid */
+.week-date-grid {
+  @apply flex flex-col;
+  background: var(--background-main);
+}
+
+.weekday-headers {
+  @apply grid grid-cols-7;
+  gap: 6px;
+  background: var(--background-main);
+  padding: 16px 12px 12px;
+  border: none;
+}
+
+.weekday-header {
+  @apply py-1 text-center text-xs font-semibold;
+  color: var(--foreground-tertiary);
+  letter-spacing: 0.3px;
+  font-size: 11px;
+  opacity: 0.6;
+  text-transform: capitalize;
+  border: none;
+  border-right: none;
+  border-left: none;
+}
+
+.week-dates {
+  @apply grid grid-cols-7;
+  gap: 6px;
+  padding: 0 12px;
+  background: var(--background-main);
+}
+
+.date-cell {
+  @apply relative;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 16px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+
+  &.today {
+    background: var(--accent-primary);
+    box-shadow: 0 4px 12px rgba(var(--accent-primary-rgb, 99, 102, 241), 0.25);
+    
+    .date-number {
+      color: var(--background-main);
+      font-weight: 700;
+    }
+    
+    .event-title-preview {
+      background: var(--background-main);
+      opacity: 0.9;
+    }
+  }
+
+  &.selected:not(.today) {
+    background: var(--background-elevated);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    
+    .date-number {
+      font-weight: 700;
+    }
+  }
+
+  &.has-events:not(.today):not(.selected) {
+    background: var(--background-elevated);
+  }
+
+  &:hover:not(.today) {
+    background: var(--background-elevated);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.date-number {
+  @apply text-base font-medium;
+  color: var(--foreground-primary);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.event-indicator {
+  @apply absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-row: nowrap;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.event-title-preview {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  transition: all 0.2s ease;
+  
+  .today & {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  
+  &:hover {
+    transform: scale(1.2);
+  }
+}
+
+.more-events {
+  display: none;
+}
+
+/* Selected Date Events */
+.selected-date-events {
+  @apply flex-1 overflow-y-auto p-4;
+  background: var(--background-main);
+}
+
+.events-list {
+  @apply space-y-3;
+}
+
+.date-section-header {
+  @apply text-sm font-semibold px-2 py-3 mb-2 mt-4 first:mt-0;
+  color: var(--foreground-primary);
+  border-bottom: 1px solid var(--border-default);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.enhanced-event-card {
+  @apply flex flex-col p-5 rounded-2xl border cursor-pointer;
+  background: var(--background-elevated);
+  border: 1px solid var(--border-default);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  &:hover {
+    background: var(--background-secondary);
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.event-card-header {
+  @apply flex items-center justify-between mb-3;
+}
+
+.event-time-badge {
+  @apply px-3 py-1.5 text-xs font-semibold rounded-full;
+  background: var(--accent-primary);
+  color: white;
+  letter-spacing: 0.3px;
+}
+
+.event-content {
+  @apply flex-1 min-w-0;
+}
+
+.event-title {
+  @apply text-lg font-bold mb-2;
+  color: var(--foreground-primary);
+  line-height: 1.3;
+}
+
+.event-metadata {
+  @apply flex flex-col gap-2 mb-3;
+}
+
+.event-location,
+.event-organizer {
+  @apply flex items-center gap-1.5 text-sm;
+  color: var(--foreground-secondary);
+
+  span {
+    @apply truncate;
+  }
+}
+
+/* Avatar Circles - Magic UI Style */
+.event-speakers-section {
+  @apply flex flex-col gap-2 mt-3 pt-3;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.avatar-circles {
+  @apply flex -space-x-3;
+}
+
+.avatar-circle {
+  @apply relative w-10 h-10 rounded-full border-2 overflow-hidden;
+  border-color: var(--background-elevated, white);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.avatar-image {
+  @apply w-full h-full object-cover;
+}
+
+.avatar-initial {
+  @apply w-full h-full flex items-center justify-center text-sm font-semibold;
+  background: var(--accent-primary);
+  color: white;
+}
+
+.avatar-count {
+  @apply flex items-center justify-center text-xs font-medium;
+  background: black;
+  color: white;
+
+  &:hover {
+    background: #374151;
+  }
+}
+
+.speakers-names {
+  @apply text-xs font-medium;
+  color: var(--foreground-secondary);
+}
+
+.avatar-overflow-count {
+  color: white !important;
+  font-weight: 500 !important;
+}
+
+/* Attendee Count */
+.event-attendees {
+  @apply flex items-center gap-1.5 text-xs font-medium mt-2;
+  color: var(--foreground-secondary);
+}
+
+.event-logo {
+  @apply flex-shrink-0;
+  width: 40px;
+  height: 40px;
+
+  img {
+    @apply w-full h-full object-contain rounded-lg;
+  }
+}
+
+.event-logo-placeholder {
+  @apply w-full h-full flex items-center justify-center rounded-lg;
+  background: var(--background-secondary);
+  color: var(--foreground-secondary);
+}
+
+/* No Events State */
+.no-events-state {
+  @apply flex flex-col items-center justify-center py-12 text-center;
+  color: var(--foreground-secondary);
+}
+
+.no-events-text {
+  @apply text-lg font-medium mt-3 mb-1;
+  color: var(--foreground-primary);
+}
+
+.no-events-subtext {
+  @apply text-sm;
+  color: var(--foreground-secondary);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 320px) {
+  .date-cell {
+    min-height: 70px;
+  }
+
+  .event-title-preview {
+    font-size: 9px;
+  }
+
+  .enhanced-event-card {
+    padding: 12px;
+  }
+
+  .event-logo {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Animation Enhancements */
+.week-date-grid {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.events-list {
+  animation: fadeInUp 0.3s ease-out 0.1s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

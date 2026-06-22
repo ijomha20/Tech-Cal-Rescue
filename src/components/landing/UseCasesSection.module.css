@@ -1,0 +1,845 @@
+/* Use Cases Section - Linear-inspired CSS Module */
+
+.section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--space-24, 96px) 0;
+}
+
+/* Dark mode section background */
+:global(.dark) .section,
+:global(html.dark) .section {
+    background-color: #08090a;
+}
+
+.sectionContent {
+    padding: 0 var(--space-12);
+}
+
+@media (min-width: 1024px) {
+    .sectionContent {
+        padding: 0 var(--space-6);
+    }
+}
+
+@media (max-width: 640px) {
+    .sectionContent {
+        padding: 0 var(--space-5);
+    }
+}
+
+@media (max-width: 480px) {
+    .sectionContent {
+        padding: 0 var(--space-4);
+    }
+}
+
+@media (max-width: 360px) {
+    .sectionContent {
+        padding: 0 var(--space-3);
+    }
+}
+
+@media (max-width: 1024px) {
+    .section {
+        padding: var(--space-18) 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: var(--space-12) 0;
+    }
+}
+
+/* Stacked Header Layout */
+.sectionHeader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    margin-bottom: var(--space-16);
+}
+
+.sectionTitle {
+    font-family: var(--font-dm-sans);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    color: var(--foreground-primary);
+    line-height: 1.15;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga' 1, 'kern' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+}
+
+.sectionSubtitle {
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.75;
+    font-size: 1.0625rem;
+    font-family: var(--font-sans);
+    margin: 0;
+    padding-top: 0.875rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    text-rendering: optimizeLegibility;
+}
+
+/* Light mode subtitle */
+:global(:root:not(.dark)) .sectionSubtitle,
+:global(.light) .sectionSubtitle,
+:global(html.light) .sectionSubtitle {
+    color: rgba(0, 0, 0, 0.65);
+}
+
+.headerLink {
+    color: var(--foreground-primary);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.headerLink:hover {
+    opacity: 0.7;
+}
+
+/* Carousel Layout */
+.useCasesCarousel {
+    display: flex;
+    gap: var(--space-6);
+    overflow-x: auto;
+    padding-bottom: var(--space-8);
+    margin: 0 calc(var(--space-6) * -1);
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+}
+
+.useCasesCarousel::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+@media (max-width: 768px) {
+    .useCasesCarousel {
+        gap: var(--space-4);
+        margin: 0 calc(var(--space-5) * -1);
+        padding-left: var(--space-5);
+        padding-right: var(--space-5);
+    }
+}
+
+/* Card Styling */
+.useCaseCard {
+    position: relative;
+    flex: 0 0 400px;
+    height: 400px; /* Fixed square-ish aspect ratio */
+    background: #0F0F10; /* Darker background */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+    .useCaseCard {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .useCaseCard {
+        flex: 0 0 300px;
+        height: 380px;
+    }
+}
+
+.useCaseCard:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: #131314;
+    transform: translateY(-4px);
+}
+
+.useCaseCard:active {
+    transform: scale(0.98);
+}
+
+.useCaseCard:focus-visible {
+    outline: 2px solid var(--foreground-primary);
+    outline-offset: 2px;
+}
+
+/* Card Content Layout */
+.cardContent {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Graphic Container */
+.useCaseGraphic {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    opacity: 1;
+    position: relative;
+    color: rgba(255, 255, 255, 0.8); /* Ensure currentColor mapping */
+}
+
+.useCaseGraphic svg {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 320px !important;
+    max-height: 240px !important;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+    transition: transform 0.4s ease;
+}
+
+.useCaseCard:hover .useCaseGraphic svg {
+    transform: scale(1.05);
+}
+
+/* Card Footer */
+.useCaseFooter {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: var(--space-6) var(--space-8) var(--space-8);
+    margin-top: auto;
+    z-index: 2;
+}
+
+.useCaseTitle {
+    font-family: var(--font-dm-sans);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.3;
+    margin: 0;
+    max-width: 80%;
+}
+
+/* Plus Icon Button */
+.useCasePlusIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.useCaseCard:hover .useCasePlusIcon {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Light mode overrides if needed, mainly primarily dark UI requested */
+:global(:root:not(.dark)) .useCaseCard,
+:global(.light) .useCaseCard,
+:global(html.light) .useCaseCard {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+:global(:root:not(.dark)) .useCaseCard:hover,
+:global(.light) .useCaseCard:hover,
+:global(html.light) .useCaseCard:hover {
+     background: #fafafa;
+     border-color: rgba(0, 0, 0, 0.15);
+}
+
+:global(:root:not(.dark)) .useCaseTitle,
+:global(.light) .useCaseTitle,
+:global(html.light) .useCaseTitle {
+    color: #111;
+}
+
+:global(:root:not(.dark)) .useCasePlusIcon,
+:global(.light) .useCasePlusIcon,
+:global(html.light) .useCasePlusIcon {
+    border-color: rgba(0,0,0,0.1);
+    color: rgba(0,0,0,0.4);
+    background: rgba(0,0,0,0.02);
+}
+
+:global(:root:not(.dark)) .useCaseCard:hover .useCasePlusIcon,
+:global(.light) .useCaseCard:hover .useCasePlusIcon,
+:global(html.light) .useCaseCard:hover .useCasePlusIcon {
+    color: #111;
+    border-color: rgba(0,0,0,0.2);
+    background: rgba(0,0,0,0.05);
+}
+
+/* ========================================
+   POPOVER MODAL STYLES
+   ======================================== */
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes scaleOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.96) translateY(12px);
+    }
+}
+
+/* Backdrop Overlay */
+.popoverBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn 280ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.popoverBackdrop.popoverClosing {
+    animation: fadeOut 240ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Light mode backdrop */
+:global(:root:not(.dark)) .popoverBackdrop,
+:global(.light) .popoverBackdrop,
+:global(html.light) .popoverBackdrop {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Modal Container */
+.popoverModal {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #0a0a0b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.06);
+    animation: scaleIn 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.popoverModal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.popoverModal::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.popoverModal::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.popoverModal::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.popoverModal.popoverClosing {
+    animation: scaleOut 260ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Light mode modal */
+:global(:root:not(.dark)) .popoverModal,
+:global(.light) .popoverModal,
+:global(html.light) .popoverModal {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* Close Button */
+.popoverCloseButton {
+    position: absolute;
+    top: var(--space-6);
+    right: var(--space-6);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.popoverCloseButton:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.popoverCloseButton:active {
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(0.95);
+}
+
+.popoverCloseButton:focus {
+    outline: 2px solid var(--foreground-primary);
+    outline-offset: 2px;
+}
+
+.popoverCloseButton:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Light mode close button */
+:global(:root:not(.dark)) .popoverCloseButton,
+:global(.light) .popoverCloseButton,
+:global(html.light) .popoverCloseButton {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+:global(:root:not(.dark)) .popoverCloseButton:hover,
+:global(.light) .popoverCloseButton:hover,
+:global(html.light) .popoverCloseButton:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: rgba(0, 0, 0, 0.8);
+}
+
+/* Modal Content Layout */
+.popoverContent {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 0;
+}
+
+/* Graphic Section */
+.popoverGraphic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-16) var(--space-12);
+    background: #0f0f10;
+    border-radius: 24px 0 0 24px;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+}
+
+.popoverGraphic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.popoverGraphic svg {
+    width: 100% !important;
+    max-width: 400px !important;
+    height: auto !important;
+    max-height: 320px !important;
+    min-width: unset !important;
+    min-height: unset !important;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+    animation: graphicFadeIn 400ms cubic-bezier(0.4, 0, 0.2, 1) 100ms both;
+    opacity: 0.9;
+}
+
+@keyframes graphicFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Light mode graphic section */
+:global(:root:not(.dark)) .popoverGraphic,
+:global(.light) .popoverGraphic,
+:global(html.light) .popoverGraphic {
+    background: #fafafa;
+}
+
+:global(:root:not(.dark)) .popoverGraphic::before,
+:global(.light) .popoverGraphic::before,
+:global(html.light) .popoverGraphic::before {
+    background: radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+}
+
+/* Details Section */
+.popoverDetails {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-12);
+    padding-right: var(--space-16);
+    animation: detailsFadeIn 400ms cubic-bezier(0.4, 0, 0.2, 1) 150ms both;
+}
+
+@keyframes detailsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.popoverTitle {
+    font-family: var(--font-dm-sans);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--foreground-primary);
+    line-height: 1.2;
+    margin: 0;
+    margin-bottom: var(--space-6);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga' 1, 'kern' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+}
+
+.popoverDescription {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.75;
+    margin: 0;
+    max-width: 100%;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    text-rendering: optimizeLegibility;
+    margin-bottom: var(--space-2);
+}
+
+/* Light mode description */
+:global(:root:not(.dark)) .popoverDescription,
+:global(.light) .popoverDescription,
+:global(html.light) .popoverDescription {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* Features List */
+.popoverFeatures {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    padding-top: var(--space-6);
+    margin-top: var(--space-2);
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.popoverFeatureItem {
+    position: relative;
+    padding-left: var(--space-7);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.65;
+    transition: color 0.2s ease;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    text-rendering: optimizeLegibility;
+}
+
+/* Light mode feature items */
+:global(:root:not(.dark)) .popoverFeatureItem,
+:global(.light) .popoverFeatureItem,
+:global(html.light) .popoverFeatureItem {
+    color: rgba(0, 0, 0, 0.65);
+}
+
+.popoverFeatureItem::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    opacity: 0.8;
+    transition: all 0.2s ease;
+}
+
+.popoverFeatureItem:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.popoverFeatureItem:hover::before {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* Light mode hover */
+:global(:root:not(.dark)) .popoverFeatureItem:hover,
+:global(.light) .popoverFeatureItem:hover,
+:global(html.light) .popoverFeatureItem:hover {
+    color: rgba(0, 0, 0, 0.9);
+}
+
+/* Light mode features list */
+:global(:root:not(.dark)) .popoverFeatures,
+:global(.light) .popoverFeatures,
+:global(html.light) .popoverFeatures {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive Styles for Modal */
+@media (max-width: 768px) {
+    .popoverBackdrop {
+        padding: var(--space-4);
+        align-items: flex-end;
+    }
+
+    .popoverModal {
+        max-height: 85vh;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .popoverContent {
+        grid-template-columns: 1fr;
+    }
+
+    .popoverGraphic {
+        border-radius: 20px 20px 0 0;
+        min-height: 220px;
+        padding: var(--space-10) var(--space-8);
+    }
+
+    .popoverGraphic svg {
+        max-width: 300px !important;
+        max-height: 220px !important;
+    }
+
+    .popoverDetails {
+        padding: var(--space-10) var(--space-8);
+    }
+
+    .popoverCloseButton {
+        top: var(--space-5);
+        right: var(--space-5);
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (max-width: 480px) {
+    .popoverBackdrop {
+        padding: 0;
+    }
+
+    .popoverModal {
+        max-height: 90vh;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .popoverGraphic {
+        min-height: 180px;
+        padding: var(--space-6);
+        border-radius: 16px 16px 0 0;
+    }
+
+    .popoverGraphic svg {
+        max-width: 240px !important;
+        max-height: 160px !important;
+    }
+
+    .popoverDetails {
+        padding: var(--space-6) var(--space-5);
+        gap: var(--space-5);
+    }
+
+    .popoverTitle {
+        font-size: 1.75rem;
+        margin-bottom: var(--space-5);
+        line-height: 1.25;
+    }
+
+    .popoverDescription {
+        font-size: 1.0625rem;
+        line-height: 1.7;
+        letter-spacing: -0.01em;
+    }
+
+    .popoverFeatures {
+        gap: var(--space-3);
+        padding-top: var(--space-5);
+        margin-top: var(--space-3);
+    }
+
+    .popoverFeatureItem {
+        font-size: 0.9375rem;
+        padding-left: var(--space-6);
+        line-height: 1.6;
+    }
+
+    .popoverFeatureItem::before {
+        width: 5px;
+        height: 5px;
+        top: 0.6em;
+    }
+}
+
+/* Graphic Theme Adaptivity */
+
+.graphicAccentBlueFill {
+    fill: #3b82f6;
+}
+
+.graphicTextContrast {
+    fill: #ffffff;
+}
+
+.graphicAccentGreenFill {
+    fill: #10b981;
+}
+
+.graphicAccentGreenStroke {
+    stroke: #10b981;
+}
+
+.graphicGradientStart {
+    stop-color: #3b82f6;
+}
+
+.graphicGradientEnd {
+    stop-color: #2563eb;
+}
+
+.graphicAccentDarkBlueFill {
+    fill: #2563eb;
+}
+
+/* Light Mode Overrides for Graphics */
+
+:global(:root:not(.dark)) .useCaseGraphic,
+:global(.light) .useCaseGraphic,
+:global(html.light) .useCaseGraphic {
+    color: rgba(0, 0, 0, 0.8); /* Dark base for outlines in light mode */
+}
+
+:global(:root:not(.dark)) .graphicAccentBlueFill,
+:global(.light) .graphicAccentBlueFill,
+:global(html.light) .graphicAccentBlueFill {
+    fill: #2563eb; /* Slightly darker blue for light mode visibility */
+}
+
+:global(:root:not(.dark)) .graphicAccentGreenFill,
+:global(.light) .graphicAccentGreenFill,
+:global(html.light) .graphicAccentGreenFill {
+    fill: #059669; /* Darker emerald */
+}
+
+:global(:root:not(.dark)) .graphicAccentGreenStroke,
+:global(.light) .graphicAccentGreenStroke,
+:global(html.light) .graphicAccentGreenStroke {
+    stroke: #059669;
+}
+
+:global(:root:not(.dark)) .graphicGradientStart,
+:global(.light) .graphicGradientStart,
+:global(html.light) .graphicGradientStart {
+    stop-color: #2563eb;
+}
+
+:global(:root:not(.dark)) .graphicGradientEnd,
+:global(.light) .graphicGradientEnd,
+:global(html.light) .graphicGradientEnd {
+    stop-color: #1d4ed8;
+}
+
+:global(:root:not(.dark)) .graphicAccentDarkBlueFill,
+:global(.light) .graphicAccentDarkBlueFill,
+:global(html.light) .graphicAccentDarkBlueFill {
+    fill: #1d4ed8;
+}
+
+/* Ensure text remains white on colored badges even in light mode, as badges are still colored */
+:global(:root:not(.dark)) .graphicTextContrast,
+:global(.light) .graphicTextContrast,
+:global(html.light) .graphicTextContrast {
+    fill: #ffffff;
+}

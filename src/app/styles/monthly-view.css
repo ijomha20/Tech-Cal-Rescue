@@ -1,0 +1,1285 @@
+/* ==========================================================================
+   MONTHLY CALENDAR VIEW STYLES - CONSOLIDATED & DRY
+   ========================================================================== */
+
+/* ==========================================================================
+   CUSTOM MONTH GRID STYLES
+   ========================================================================== */
+
+.custom-month-grid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--background-main);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.month-grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  background: transparent;
+  border-bottom: 1px solid var(--calendar-month-grid-line, var(--border-subtle));
+}
+
+.month-grid-day-header {
+  padding: 12px 8px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--foreground-secondary);
+  background: transparent;
+  border-right: 1px solid var(--calendar-month-grid-line-soft, var(--border-subtle));
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.month-grid-day-header:last-child {
+  border-right: none;
+}
+
+.month-grid-day-header.weekend {
+  background: transparent !important;
+  color: var(--calendar-month-weekend-text, var(--foreground-tertiary)) !important;
+}
+
+.month-grid-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, 1fr);
+  flex: 1;
+  min-height: 1080px; /* Increased minimum height for 6 rows × 180px */
+  gap: 0;
+  border-left: 1px solid var(--calendar-month-grid-line, var(--border-subtle));
+  border-top: 1px solid var(--calendar-month-grid-line, var(--border-subtle));
+}
+
+.month-grid-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.month-week {
+  position: relative;
+}
+
+.month-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 8px;
+}
+
+.month-grid-day {
+  border-right: 1px solid var(--calendar-month-grid-line-soft, var(--border-subtle));
+  border-bottom: 1px solid var(--calendar-month-grid-line-soft, var(--border-subtle));
+  padding: var(--month-day-padding, 6px);
+  min-height: var(--month-day-min-height, 160px);
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative;
+  height: 100% !important;
+  overflow: visible !important;
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.month-grid-day.other-month {
+  background: var(--calendar-month-other-bg, var(--background-tertiary));
+  color: var(--calendar-month-other-text, var(--foreground-tertiary));
+  opacity: var(--calendar-month-other-opacity, 0.5);
+}
+
+.month-grid-day.other-month .month-grid-day-number {
+  color: var(--calendar-month-other-text, var(--foreground-tertiary));
+  font-weight: 400;
+}
+
+.month-grid-day.current-month {
+  background: var(--background-main);
+  color: var(--foreground-primary);
+}
+
+.month-grid-day.current-month .month-grid-day-number {
+  color: var(--foreground-primary);
+  font-weight: 500;
+}
+
+/* Mute events in adjacent month dates */
+.month-grid-day.other-month .event-card,
+.month-grid-day.other-month .month-grid-event {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.month-grid-day.today {
+  background: var(--calendar-month-today-bg, var(--background-tertiary));
+  border-color: var(--calendar-month-today-border, var(--border-strong));
+  box-shadow: inset 0 0 0 1px var(--calendar-month-today-border, var(--border-strong));
+}
+
+.month-grid-day.expanded {
+  background: var(--calendar-month-expanded-bg, var(--background-elevated));
+  border-color: var(--calendar-month-expanded-border, var(--calendar-month-grid-line, var(--border-strong)));
+  box-shadow: var(--calendar-month-expanded-shadow, var(--shadow-lg));
+  z-index: 2;
+}
+
+.month-grid-day-number {
+  font-weight: 500;
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+  padding: 2px 4px;
+  text-align: center;
+  display: block;
+  width: 100%;
+}
+
+.month-grid-day:hover,
+.month-grid-day:focus-within {
+  background: var(--calendar-month-cell-hover-bg, var(--background-tertiary));
+  box-shadow: inset 0 0 0 1px var(--calendar-month-cell-hover-ring, var(--border-strong));
+}
+
+.month-grid-day.today:focus-within,
+.month-grid-day.today:hover {
+  box-shadow: inset 0 0 0 2px var(--calendar-month-today-ring, var(--border-strong));
+}
+
+.month-grid-day-events {
+  --month-event-gap: var(--month-chip-gap, 4px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--month-event-gap);
+  min-height: 0;
+  overflow: visible;
+  flex: 1;
+}
+
+.month-grid-day.expanded .month-grid-day-events {
+  --month-event-gap: 6px;
+}
+
+.month-grid-event {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  flex-shrink: 0;
+  overflow: visible !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .month-grid-day {
+    min-height: 140px; /* Proportionally smaller for mobile */
+    padding: 2px;
+  }
+  
+  .month-event-card {
+    min-height: 36px;
+    padding: 6px 8px;
+  }
+  
+  .month-grid-day-number {
+    font-size: 0.75rem;
+  }
+  
+  .month-grid-day-header {
+    padding: 8px 4px;
+    font-size: 0.75rem;
+  }
+}
+
+.tech-calendar-month-view {
+  height: 100%;
+  background: var(--background-main);
+  border-radius: 8px;
+  --event-gap: 6px;
+  --cell-pad: 6px;
+  --dots-offset: calc(var(--card-pad, 0.375rem) + 4px);
+  --month-day-padding: 6px;
+  --month-day-min-height: 160px;
+  --month-chip-height: 24px;
+  --month-chip-padding: 4px 8px;
+  --month-chip-gap: 4px;
+  --month-chip-radius: 8px;
+  --month-chip-accent-width: 4px;
+}
+
+
+/* ==========================================================================
+   FULLCALENDAR CONTAINER STYLES
+   ========================================================================== */
+
+.tech-calendar-month-view .fc,
+.tech-calendar-month-view .fc-view-harness,
+.tech-calendar-month-view .fc-view-harness-active,
+.tech-calendar-month-view .fc-scroller-harness,
+.tech-calendar-month-view .fc-scroller-harness-liquid {
+  height: 100% !important;
+}
+
+.tech-calendar-month-view .fc {
+  height: 100%;
+  background: transparent;
+}
+
+.tech-calendar-month-view .fc-daygrid {
+  background: transparent;
+}
+
+.tech-calendar-month-view .fc-daygrid-day {
+  --rows: 1;
+  overflow: visible !important;
+}
+
+/* ==========================================================================
+   CALENDAR GRID STYLES
+   ========================================================================== */
+
+.tech-calendar-month-view .fc-daygrid-day-frame {
+  padding: 0 !important;
+  overflow: visible !important; /* Prevent clipping inside the cell frame */
+}
+
+.tech-calendar-month-view .fc-daygrid-event-harness {
+  width: 100% !important;
+}
+
+/* Day headers */
+.tech-calendar-month-view .fc-col-header-cell,
+.month-day-header {
+  background: transparent;
+  border-color: var(--calendar-month-grid-line-soft, var(--border-subtle));
+  color: var(--foreground-secondary);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 12px 8px;
+}
+
+/* Day cells */
+.tech-calendar-month-view .fc-daygrid-day {
+  background: transparent;
+  border-color: var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.month-day-cell {
+  background: transparent !important;
+  border-color: var(--calendar-month-grid-line-soft, var(--border-subtle)) !important;
+  transition: all 0.2s ease !important;
+  position: relative;
+}
+
+.month-day-cell:hover {
+  background: var(--calendar-month-cell-hover-bg, var(--background-tertiary)) !important;
+  box-shadow: inset 0 0 0 1px var(--calendar-month-cell-hover-ring, var(--border-strong));
+  z-index: 2;
+}
+
+/* Weekend styling */
+.weekend-day,
+.weekend-col {
+  background: var(--calendar-month-weekend-bg, var(--background-tertiary)) !important;
+}
+
+.weekend-day:hover,
+.weekend-col:hover {
+  background: var(--calendar-month-weekend-hover-bg, var(--calendar-month-cell-hover-bg, var(--background-tertiary))) !important;
+}
+
+
+/* Today cell styling */
+.today-cell {
+  background: var(--calendar-month-today-bg, var(--background-tertiary)) !important;
+  border-color: var(--calendar-month-today-border, var(--border-strong)) !important;
+}
+
+.today-cell:hover {
+  background: var(--calendar-month-today-bg, var(--background-tertiary)) !important;
+  border-color: var(--calendar-month-today-ring, var(--border-strong)) !important;
+}
+
+/* Day numbers */
+.tech-calendar-month-view .fc-daygrid-day-number {
+  color: var(--foreground-primary);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.month-day-cell:hover .fc-daygrid-day-number {
+  background: var(--calendar-month-cell-hover-bg, var(--background-tertiary));
+  color: var(--foreground-primary);
+}
+
+/* ==========================================================================
+   EVENT CARD STYLES
+   ========================================================================== */
+
+/* FullCalendar event container */
+.tech-calendar-month-view .fc-event {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  display: block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 100% !important;
+  position: relative !important;
+  cursor: pointer !important;
+  pointer-events: all !important;
+}
+
+.tech-calendar-month-view .fc-event .fc-event-main {
+  position: static !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+  /* Top-align content to prevent vertical centering */
+  justify-content: flex-start;
+  padding: 0;
+  box-sizing: border-box;
+  /* Allow positioned children (e.g., dots) to be fully visible */
+  overflow: visible !important;
+}
+
+/* Redesigned month event rows */
+.month-event-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--event-accent-color);
+  border: 1px solid color-mix(in srgb, var(--event-accent-color) 80%, var(--calendar-month-event-border-contrast, #0f172a));
+  color: var(--calendar-month-event-text, #1e293b);
+  transition: background 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  position: relative;
+  font-weight: 600;
+  min-height: 26px;
+  height: 26px;
+  text-align: left;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+.month-event-card * {
+  text-transform: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MULTI-DAY EVENT CONTINUITY — data-continuation attribute
+   The parent .month-grid-day has 6px padding. We use negative margins and
+   width overrides to bridge the padding + 1px grid border gaps so spanning
+   events render as a single continuous ribbon.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Single-day: slight inset for breathing room */
+.month-event-card[data-continuation="single"] {
+  margin-left: -2px;
+  margin-right: -2px;
+  width: calc(100% + 4px);
+  border-radius: 4px;
+}
+
+/* Start: rounded left, flat right to connect to next cell */
+.month-event-card[data-continuation="start"] {
+  margin-left: -2px;
+  margin-right: -7px;
+  width: calc(100% + 9px);
+  border-radius: 4px 0 0 4px;
+  z-index: 10;
+}
+
+/* Middle: flat both sides, bridges padding + border on both sides */
+.month-event-card[data-continuation="middle"] {
+  margin-left: -7px;
+  margin-right: -7px;
+  width: calc(100% + 14px);
+  border-radius: 0;
+  z-index: 10;
+}
+
+/* End: flat left to connect to prev cell, rounded right */
+.month-event-card[data-continuation="end"] {
+  margin-left: -7px;
+  margin-right: -2px;
+  width: calc(100% + 9px);
+  border-radius: 0 4px 4px 0;
+  z-index: 10;
+}
+
+.month-event-card:hover,
+.month-event-card:focus-visible {
+  background: color-mix(in srgb, var(--event-accent-color) 85%, var(--calendar-month-event-border-contrast, #0f172a));
+  border-color: color-mix(in srgb, var(--event-accent-color) 70%, var(--calendar-month-event-border-contrast, #0f172a));
+  outline: none;
+}
+
+.month-event-card:focus-visible {
+  outline: 2px solid var(--calendar-month-chip-focus, var(--accent-primary));
+  outline-offset: 1px;
+}
+
+.month-event-card--past {
+  opacity: 0.65;
+}
+
+.month-event-card-accent {
+  width: var(--month-chip-accent-width, 4px);
+  align-self: stretch;
+  border-radius: 999px;
+  background: var(--event-accent-color);
+}
+
+.month-event-card-label {
+  flex: 1;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--calendar-month-event-text, #1e293b);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-event-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+
+.month-event-card-meta-text {
+  font-size: 0.65rem;
+  color: var(--calendar-month-event-meta-text, #334155);
+  font-weight: 500;
+}
+
+.month-event-card-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-size: 0.55rem;
+  border-radius: 999px;
+  background: var(--calendar-month-chip-hover-bg, var(--background-tertiary));
+  color: var(--calendar-month-chip-meta, var(--foreground-secondary));
+  font-weight: 500;
+  line-height: 1;
+}
+
+.month-event-card-pill--category {
+  background: var(--calendar-month-chip-bg, var(--background-secondary));
+  color: var(--event-accent-color, var(--accent-primary));
+  border: 1px solid var(--calendar-month-chip-border, var(--border-subtle));
+  font-weight: 600;
+}
+
+.month-event-card--span-start {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.month-event-card--span-middle {
+  border-radius: 0;
+}
+
+.month-event-card--span-end {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.month-event-card--span-middle .month-event-card-accent,
+.month-event-card--span-end .month-event-card-accent {
+  visibility: hidden;
+}
+
+.month-event-card--span-single {
+  border-radius: 10px;
+}
+
+.month-week-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  padding: 0 4px;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.month-week-overlay-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 100%;
+}
+
+.month-week-ribbon {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+}
+
+.month-week-ribbon .month-event-card {
+  width: 100%;
+  height: 100%;
+}
+
+.month-event-card--quiet {
+  height: auto;
+  min-height: 24px;
+  font-size: 0.75rem;
+  padding: 2px 8px !important;
+  box-shadow: none;
+}
+
+.month-event-card--quiet:hover,
+.month-event-card--quiet:focus-visible {
+  box-shadow: none;
+}
+
+
+.month-event-card-logo {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--calendar-month-logo-bg, rgba(148, 163, 184, 0.16));
+  flex-shrink: 0;
+}
+
+.month-event-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Event card styling - inherits from base event-card.css */
+
+/* Month view event card typography cleanup */
+/* Ensure event cards in month view do not inherit any forced uppercase */
+.tech-calendar-month-view .event-card,
+.tech-calendar-month-view .event-card * {
+  text-transform: none !important;
+}
+
+.tech-calendar-month-view .event-card .event-category-badge .event-category-pill,
+.tech-calendar-month-view .event-card .event-category-pill,
+.tech-calendar-month-view .event-card .event-session-type {
+  letter-spacing: 0.015em !important;
+}
+
+/* Month grid day events container - allow gap for stacking */
+.tech-calendar-month-view .month-grid-day-events {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px;
+}
+
+/* Clean event card styling - no more aggressive overrides */
+.tech-calendar-month-view .event-card {
+  overflow: visible;
+  /* Disable the fadeInUp animation that causes flickering on re-renders */
+  animation: none !important;
+  /* Disable transitions that cause visual artifacts */
+  transition: none !important;
+}
+
+/* Hover effects - subtle shadow only, no transform to prevent flickering */
+.tech-calendar-month-view .fc-event .event-card:hover,
+.tech-calendar-month-view .month-grid-event .event-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  z-index: 15 !important;
+}
+
+/* No transitions on event cards to prevent flickering */
+
+.tech-calendar-month-view .fc-event .event-card.mini {
+  --card-pad: 0.375rem;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+  /* Align content to the top/left for single-line elements */
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: var(--min-event-height);
+}
+
+/* Event content - removed, using absolute positioning instead */
+
+/* Ensure all common content sections align left and take full width */
+.tech-calendar-month-view .event-title-section,
+.tech-calendar-month-view .event-time-duration,
+.tech-calendar-month-view .event-location-organizer,
+.tech-calendar-month-view .event-tags-section {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+/* Event title - top left positioning (reference design) */
+.tech-calendar-month-view .event-title {
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: absolute !important;
+  top: 12px !important;
+  left: 8px !important;
+  right: 56px !important; /* Leave space for larger logo */
+  /* Ensure title doesn't overflow */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Hide location and organizer on month view cards */
+.tech-calendar-month-view .event-location-organizer,
+.tech-calendar-month-view .event-location,
+.tech-calendar-month-view .event-organizer {
+  display: none !important;
+}
+
+/* Show a compact category pill in month view */
+.tech-calendar-month-view .event-category-badge .event-category-pill,
+.tech-calendar-month-view .event-category-pill {
+  /* Allow component inline styles to control background, padding, borders, etc. */
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Force each primary element to a single line with ellipsis (works for FC and custom grid) */
+.tech-calendar-month-view .fc-event .event-time,
+.tech-calendar-month-view .fc-event .event-title,
+.tech-calendar-month-view .fc-event .event-location,
+.tech-calendar-month-view .fc-event .event-organizer,
+.tech-calendar-month-view .event-time,
+.tech-calendar-month-view .event-title,
+.tech-calendar-month-view .event-location,
+.tech-calendar-month-view .event-organizer {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* Event time - below title (reference design) */
+.tech-calendar-month-view .event-time {
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: absolute !important;
+  top: 34px !important; /* Below the title with more spacing */
+  left: 8px !important;
+  right: 56px !important; /* Leave space for larger logo */
+  /* Ensure time doesn't overflow */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Ensure the time container itself stays on one line and allows ellipsis */
+.tech-calendar-month-view .fc-event .event-time-duration,
+.tech-calendar-month-view .event-time-duration {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Title-case for location and organizer in month view */
+.tech-calendar-month-view .event-location,
+.tech-calendar-month-view .event-organizer,
+.tech-calendar-month-view .fc-event .event-location,
+.tech-calendar-month-view .fc-event .event-organizer {
+  text-transform: capitalize !important;
+}
+
+/* Tags/sub-elements: keep to a single line and prevent wrapping */
+.tech-calendar-month-view .fc-event .event-tags-section {
+  width: 100%;
+  overflow: hidden;
+}
+
+.tech-calendar-month-view .fc-event .event-tags-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.tech-calendar-month-view .fc-event .event-session-type,
+.tech-calendar-month-view .fc-event .event-category-pill {
+  white-space: nowrap;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+/* Event logo styling - positioned in top right corner */
+.tech-calendar-month-view .fc-event .event-logo,
+.tech-calendar-month-view .event-card .event-logo {
+  position: absolute;
+  top: var(--space-xs);
+  right: var(--space-xs);
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.tech-calendar-month-view .fc-event .event-logo .logo-image,
+.tech-calendar-month-view .event-card .event-logo .logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+/* Organizer logo - top right corner (reference design) */
+.tech-calendar-month-view .event-organizer-logo-corner {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  width: 28px !important;
+  height: 28px !important;
+  z-index: 20 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 4px !important;
+  padding: 2px !important;
+  box-sizing: border-box !important;
+}
+
+.tech-calendar-month-view .organizer-logo-corner-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 2px;
+}
+
+/* Multi-day dots styling - hide duplicate dots in month view */
+.tech-calendar-month-view .fc-event .multi-day-dots,
+.tech-calendar-month-view .event-card .multi-day-dots {
+  display: none !important; /* Hide duplicate dots, use event-day-dots instead */
+}
+
+/* Event day dots - bottom right corner (reference design) */
+.tech-calendar-month-view .event-day-dots {
+  position: absolute !important;
+  bottom: 12px !important;
+  right: 12px !important;
+  display: flex !important;
+  gap: 4px !important;
+  z-index: 10 !important;
+}
+
+.tech-calendar-month-view .day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  opacity: 0.7;
+}
+
+.tech-calendar-month-view .day-dot.active {
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.9);
+  opacity: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Ensure dots respect the card padding even when custom values are set */
+.tech-calendar-month-view .fc-event .event-card .multi-day-dots {
+  bottom: max(var(--space-xs), var(--card-pad, var(--space-sm)));
+  right: max(var(--space-xs), var(--card-pad, var(--space-sm)));
+  z-index: 40 !important;
+}
+
+.tech-calendar-month-view .fc-event .multi-day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  opacity: 0.6;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+
+.tech-calendar-month-view .fc-event .multi-day-dot.active {
+  width: 6px;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.8);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hover effects */
+.tech-calendar-month-view .fc-event:hover .event-card {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Pointer events for child elements */
+.tech-calendar-month-view .fc-event .fc-event-main,
+.tech-calendar-month-view .fc-event .event-card-basic-info,
+.tech-calendar-month-view .fc-event .event-title,
+.tech-calendar-month-view .fc-event .event-time {
+  pointer-events: none !important;
+}
+
+.tech-calendar-month-view .event-card .event-title,
+.tech-calendar-month-view .event-card .event-time {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ==========================================================================
+   EVENT SIZING & LAYOUT
+   ========================================================================== */
+
+.tech-calendar-month-view .fc-daygrid-day-frame {
+  --events-count: 1;
+  --available-height: calc(100% - 32px);
+  --event-height: calc(var(--available-height) / var(--events-count));
+  --min-event-height: 56px;
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  min-height: 200px;
+  position: relative;
+}
+
+.tech-calendar-month-view .fc-daygrid-day-events {
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+  gap: 1px;
+  min-height: auto;
+  max-height: none;
+  overflow: visible;
+  flex: 1 1 auto;
+}
+
+.tech-calendar-month-view .fc-daygrid-event-harness {
+  height: max(var(--event-height), var(--min-event-height)) !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: visible !important;
+}
+
+.tech-calendar-month-view .fc-daygrid-event {
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--min-event-height);
+  overflow: visible !important;
+}
+
+/* Dynamic event sizing */
+.tech-calendar-month-view .fc-event.event-half {
+  width: calc((100% - var(--event-gap)) / 2);
+}
+
+.tech-calendar-month-view .fc-event.event-third {
+  width: calc((100% - (var(--event-gap) * 2)) / 3);
+}
+
+.tech-calendar-month-view .fc-event.event-quarter {
+  width: calc((100% - (var(--event-gap) * 3)) / 4);
+}
+
+/* ==========================================================================
+   MORE EVENTS LINK
+   ========================================================================== */
+
+.tech-calendar-month-view .fc-more-link {
+  color: var(--calendar-month-more-text, var(--foreground-primary));
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  position: static;
+  overflow: visible;
+  backdrop-filter: none;
+  display: inline-block;
+  width: auto;
+  text-align: left;
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+  margin-top: 2px;
+}
+
+.tech-calendar-month-view .fc-more-link::before {
+  content: none;
+}
+
+.tech-calendar-month-view .fc-more-link:hover {
+  color: var(--calendar-month-chip-focus, var(--accent-primary));
+  background: transparent;
+  border-color: transparent;
+  transform: none;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+.month-grid-more-button {
+  margin-top: auto;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 4px 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--calendar-month-more-text, var(--foreground-primary));
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  min-height: 0;
+  line-height: 1.25;
+  text-decoration: none;
+  text-underline-offset: 0.16em;
+}
+
+.month-grid-more-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  flex-wrap: nowrap;
+}
+
+.month-grid-more-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.95), 0 1px 3px rgba(15, 23, 42, 0.14);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.month-grid-more-button:hover,
+.month-grid-more-button:focus-visible {
+  color: var(--calendar-month-chip-focus, var(--accent-primary));
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.month-grid-more-button:hover .month-grid-more-dot,
+.month-grid-more-button:focus-visible .month-grid-more-dot {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.98), 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+.month-grid-more-button:focus-visible {
+  outline: 2px solid var(--calendar-month-chip-focus, var(--accent-primary));
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .tech-calendar-month-view .fc {
+    font-size: 12px;
+  }
+  
+  .tech-calendar-month-view .fc-col-header-cell {
+    padding: 8px 4px;
+    font-size: 0.75rem;
+  }
+  
+  .tech-calendar-month-view .fc-daygrid-day-number {
+    font-size: 0.75rem;
+    padding: 2px 4px;
+  }
+  
+  .tech-calendar-month-view .fc-event {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    margin-bottom: 2px;
+    border-radius: 4px;
+  }
+  
+  .tech-calendar-month-view .fc-event .fc-event-main {
+    font-size: 0.7rem;
+    padding: 4px 6px;
+  }
+  
+  .tech-calendar-month-view .fc-daygrid-day-frame {
+    --min-event-height: 32px;
+    min-height: 80px;
+  }
+
+  .tech-calendar-month-view .fc-event .event-title,
+  .tech-calendar-month-view .fc-event .event-time {
+    font-size: 0.65rem;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-calendar-month-view .fc {
+    font-size: 10px;
+  }
+  
+  .month-event-card {
+    min-height: 32px;
+    padding: 4px 6px;
+  }
+  
+  .tech-calendar-month-view .fc-col-header-cell {
+    padding: 6px 2px;
+    font-size: 0.7rem;
+  }
+  
+  .tech-calendar-month-view .fc-daygrid-day-number {
+    font-size: 0.7rem;
+    padding: 1px 2px;
+  }
+  
+  .tech-calendar-month-view .fc-event {
+    font-size: 0.65rem;
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  
+  .tech-calendar-month-view .fc-event .fc-event-main {
+    font-size: 0.65rem;
+    padding: 3px 4px;
+  }
+
+  .tech-calendar-month-view .fc-daygrid-day-frame {
+    --min-event-height: 28px;
+    min-height: 60px;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-calendar-month-view * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.tech-calendar-month-view .fc-event:focus-visible,
+.tech-calendar-month-view .fc-more-link:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   MONTH OVERFLOW MODAL
+   ========================================================================== */
+
+.month-overflow-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: var(--calendar-month-overlay-backdrop, rgba(15, 23, 42, 0.4));
+  backdrop-filter: blur(6px);
+  z-index: 90;
+}
+
+.month-overflow-dialog {
+  width: min(520px, 92vw);
+  max-height: min(560px, 85vh);
+  background: var(--background-elevated);
+  border-radius: 16px;
+  box-shadow: var(--calendar-month-overlay-shadow, 0 24px 80px rgba(15, 23, 42, 0.24));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.month-overflow-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.month-overflow-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground-primary);
+}
+
+.month-overflow-close {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--calendar-month-overlay-chip-bg, rgba(148, 163, 184, 0.14));
+  color: var(--foreground-secondary);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.month-overflow-close:hover,
+.month-overflow-close:focus-visible {
+  background: var(--calendar-month-overlay-chip-hover-bg, rgba(148, 163, 184, 0.24));
+  color: var(--foreground-primary);
+  border-color: var(--calendar-month-overlay-chip-border, rgba(148, 163, 184, 0.4));
+  outline: none;
+}
+
+.month-overflow-event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.month-overflow-event-item + .month-overflow-event-item {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.month-overflow-event-button {
+  width: 100%;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  color: var(--foreground-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.month-overflow-event-button:hover,
+.month-overflow-event-button:focus-visible {
+  background: var(--calendar-month-overlay-chip-bg, rgba(148, 163, 184, 0.16));
+  outline: none;
+}
+
+.month-overflow-event-accent {
+  width: 8px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.month-overflow-event-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.month-overflow-event-time {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground-secondary);
+}
+
+.month-overflow-event-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.month-overflow-event-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--foreground-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.month-overflow-event-category {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--foreground-secondary);
+}
+
+.month-overflow-event-duration {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--foreground-secondary);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--calendar-month-overlay-chip-bg, rgba(148, 163, 184, 0.18));
+}
+
+/* ==========================================================================
+   INLINE EVENT ROWS
+   ========================================================================== */
+
+/* Inline event styles consolidated into .month-event-card--quiet */

@@ -1,0 +1,1689 @@
+/* Event Card - Unified Design System */
+
+:root {
+    /* Dynamic category colors - set via JavaScript */
+    --category-bg: #f1f5f9;
+    --category-title-color: #1e293b;
+    /* Dynamic darker shade for titles */
+
+    /* Text colors */
+    --text-on-pastel: #1e293b;
+    --text-secondary-on-pastel: #475569;
+    --text-tertiary-on-pastel: #64748b;
+
+    /* Spacing scale (8px base) */
+    --space-xs: 0.25rem;
+    /* 4px */
+    --space-sm: 0.5rem;
+    /* 8px */
+    --space-md: 0.75rem;
+    /* 12px */
+    --space-lg: 1rem;
+    /* 16px */
+    --space-xl: 1.5rem;
+    /* 24px */
+
+    /* Border radius scale */
+    --radius-sm: 0.375rem;
+    /* 6px */
+    --radius-md: 0.5rem;
+    /* 8px */
+    --radius-lg: 0.75rem;
+    /* 12px */
+
+    /* Transitions */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Shadows */
+    --shadow-card: none;
+    --shadow-hover: none;
+    /* Dark card baseline */
+    --card-dark-bg: #1e1e1e;
+}
+
+/* Base Event Card Styles */
+.event-card {
+    --card-pad: 4px;
+    /* Default background will be adjusted per theme below */
+    background: var(--category-bg, #f1f5f9);
+    color: var(--text-on-pastel);
+    border-radius: 4px;
+    /* Tighter radius for technical feel (Linear/Notion style) */
+    transition: all 0.15s ease-out;
+    /* Snappy Linear-style transitions */
+    padding: var(--card-pad);
+    margin: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    cursor: pointer;
+    overflow: visible;
+    z-index: 5;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* Light mode - clean, simple background cards */
+.light .event-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: none;
+}
+
+.light .event-card:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.12);
+    box-shadow: none;
+}
+
+/* Remove pseudo-element effects for light mode */
+.light .event-card::before {
+    display: none;
+}
+
+.light .event-card::after {
+    display: none;
+}
+
+/* Dark mode - clean, simple dark cards with subtle border */
+.dark .event-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+}
+
+.dark .event-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+}
+
+/* Dark mode text color adjustments for subtle dark background */
+.dark .event-card .event-title {
+    color: #ffffff;
+}
+
+.dark .event-card .event-time,
+.dark .event-card .event-duration {
+    color: #e0e0e0;
+}
+
+.dark .event-card .event-location,
+.dark .event-card .event-organizer {
+    color: #ffffff;
+}
+
+/* Discovery Card Override - Now handled by GlassSurface component */
+
+/* Glass-card effects removed - handled by view-specific styles */
+
+/* Glass-card overrides moved to view-specific styles */
+
+/* Glass-card styles moved to view-specific CSS files */
+
+/* ULTRA-SPECIFIC FIX: Target shadcn Card components directly */
+.rounded-xl.border.bg-card.text-card-foreground.shadow {
+    /* Prevent event card color leakage without forcing background colors */
+    --category-bg: transparent !important;
+    --warning: transparent !important;
+    /* Let theme variables handle background colors */
+}
+
+/* Dark mode override - use theme variables */
+.dark .rounded-xl.border.bg-card.text-card-foreground.shadow {
+    /* Prevent chart color leakage in dark mode */
+    --chart-3: var(--card) !important;
+    /* Let theme variables handle background colors */
+}
+
+/* Fallback for any other shadcn Card variations - removed HSL overrides */
+.bg-card {
+    /* Let theme variables from globals.css handle the background */
+}
+
+.dark .bg-card {
+    /* Let theme variables from globals.css handle the background */
+}
+
+/* Event Content Container */
+.event-card .event-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: 100%;
+}
+
+/* ===================================
+   EVENT PREVIEW CARD ENHANCEMENTS
+   =================================== */
+
+/* Urgency indicator styling */
+.event-preview-urgency {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: white;
+    transition: all var(--transition-fast);
+}
+
+.event-preview-urgency.live {
+    background-color: #ef4444;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.event-preview-urgency.urgent {
+    background-color: #f97316;
+}
+
+.event-preview-urgency.upcoming {
+    background-color: #3b82f6;
+}
+
+.event-preview-urgency.ended {
+    background-color: #6b7280;
+}
+
+/* Enhanced temporal info container */
+.event-preview-temporal {
+    background-color: rgb(249 250 251);
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dark .event-preview-temporal {
+    background-color: rgb(55 65 81 / 0.5);
+}
+
+/* Map link button styling */
+.event-preview-map-link {
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.event-preview-map-link:hover {
+    color: #1d4ed8;
+}
+
+.dark .event-preview-map-link {
+    color: #60a5fa;
+}
+
+.dark .event-preview-map-link:hover {
+    color: #93c5fd;
+}
+
+/* Expandable description styling */
+.event-preview-description {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.event-preview-description.expanded {
+    max-height: none;
+}
+
+.event-preview-description.collapsed {
+    max-height: 4.5rem;
+    /* Approximately 3 lines */
+    overflow: hidden;
+}
+
+/* Read more/less button */
+.event-preview-read-more {
+    color: #2563eb;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 0.5rem;
+    transition: color var(--transition-fast);
+}
+
+.event-preview-read-more:hover {
+    color: #1d4ed8;
+}
+
+.dark .event-preview-read-more {
+    color: #60a5fa;
+}
+
+.dark .event-preview-read-more:hover {
+    color: #93c5fd;
+}
+
+/* ===================================
+   SMOOTH POPUP ANIMATIONS
+   =================================== */
+
+/* Event preview card smooth animations */
+.event-preview-card {
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    /* Force hardware acceleration */
+}
+
+/* Smooth fade in/out */
+.event-preview-card.fade-in {
+    animation: fadeInScale 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.event-preview-card.fade-out {
+    animation: fadeOutScale 0.15s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes fadeOutScale {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.95) translateY(-8px);
+    }
+}
+
+/* Prevent janky movements */
+.event-preview-card {
+    contain: layout style paint;
+}
+
+/* ===================================
+   GLASSMORPHISM FOR EVENT PREVIEW
+   =================================== */
+
+/* Main glassmorphism for event preview */
+.event-preview-glass {
+    /* Fallback for browsers without backdrop-filter support */
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Glass effect for supported browsers */
+@supports (backdrop-filter: blur(20px)) {
+    .event-preview-glass {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(20px) saturate(120%);
+        -webkit-backdrop-filter: blur(20px) saturate(120%);
+    }
+}
+
+.dark .event-preview-glass {
+    /* Fallback for browsers without backdrop-filter support */
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+@supports (backdrop-filter: blur(20px)) {
+    .dark .event-preview-glass {
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(20px) saturate(120%);
+        -webkit-backdrop-filter: blur(20px) saturate(120%);
+    }
+}
+
+/* Glass sections for nested content */
+.event-preview-glass-section {
+    /* Override CSS custom properties and apply glass effect */
+    background: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    /* Override CSS custom properties */
+    --card: rgba(255, 255, 255, 0.15) !important;
+    --background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.dark .event-preview-glass-section {
+    background: rgba(0, 0, 0, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    /* Override CSS custom properties for dark mode */
+    --card: rgba(0, 0, 0, 0.15) !important;
+    --background: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Glass header section */
+.event-preview-glass-header {
+    /* Override CSS custom properties and apply glass effect */
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    /* Override CSS custom properties */
+    --card: rgba(255, 255, 255, 0.1) !important;
+    --background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark .event-preview-glass-header {
+    background: rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    /* Override CSS custom properties for dark mode */
+    --card: rgba(0, 0, 0, 0.1) !important;
+    --background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ===================================
+   IMPROVED ALIGNMENT & SPACING
+   =================================== */
+
+/* Tag container improvements */
+.event-preview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    /* 6px */
+    align-items: center;
+}
+
+/* Individual tag styling */
+.event-preview-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    /* 4px 10px */
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 0.375rem;
+    /* 6px */
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+/* Better spacing for content sections */
+.event-preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    /* 12px */
+}
+
+/* Icon alignment improvements */
+.event-preview-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Action buttons improvements */
+.event-preview-actions {
+    display: flex;
+    gap: 0.5rem;
+    /* 8px */
+    align-items: center;
+}
+
+.event-preview-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* ===================================
+   EVENT DETAIL PANEL GLASSMORPHISM
+   =================================== */
+
+/* Event detail panel glassmorphism - sidebar variant */
+.event-detail-glass-sidebar {
+    /* Override CSS custom properties and apply glass effect */
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    /* Override CSS custom properties */
+    --card: rgba(255, 255, 255, 0.95) !important;
+    --background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.dark .event-detail-glass-sidebar {
+    background: rgba(24, 24, 27, 0.98) !important;
+    /* Almost solid opaque */
+    backdrop-filter: blur(20px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    /* Override CSS custom properties for dark mode */
+    --card: rgba(24, 24, 27, 0.98) !important;
+    --background: rgba(24, 24, 27, 0.98) !important;
+}
+
+/* Higher specificity override for any remaining theme conflicts */
+div.event-detail-glass-sidebar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+}
+
+.dark div.event-detail-glass-sidebar {
+    background: rgba(24, 24, 27, 0.98) !important;
+    /* Almost solid opaque */
+    backdrop-filter: blur(20px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+}
+
+/* Event detail panel glassmorphism - modal variant */
+.event-detail-glass-modal {
+    /* Override CSS custom properties and apply glass effect */
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(24px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(120%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    /* Override CSS custom properties */
+    --card: rgba(255, 255, 255, 0.95) !important;
+    --background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Firefox specific fallback - reduce transparency */
+@-moz-document url-prefix() {
+    .event-detail-glass-modal {
+        background: rgba(255, 255, 255, 0.90) !important;
+    }
+
+    .dark .event-detail-glass-modal {
+        background: rgba(30, 30, 30, 0.90) !important;
+    }
+
+    /* Nested glass panel fix for Firefox */
+    .timeline-detail-glass-panel {
+        background: rgba(255, 255, 255, 0.95) !important;
+        border: 1px solid rgba(0, 0, 0, 0.08) !important;
+        backdrop-filter: none !important;
+    }
+
+    .dark .timeline-detail-glass-panel {
+        background: rgba(24, 24, 27, 0.95) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+}
+
+/* Timeline Detail Panel Glass Style */
+.timeline-detail-glass-panel {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .timeline-detail-glass-panel {
+    background: rgba(24, 24, 27, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dark .event-detail-glass-modal {
+    background: rgba(30, 30, 30, 0.95) !important;
+    backdrop-filter: blur(24px) saturate(120%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(120%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    /* Override CSS custom properties for dark mode */
+    --card: rgba(30, 30, 30, 0.95) !important;
+    --background: rgba(30, 30, 30, 0.95) !important;
+}
+
+/* Event Card Basic Info Container */
+.event-card .event-card-basic-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    overflow: visible;
+}
+
+/* Day View Specific Meta Information */
+.event-card .event-day-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xs);
+}
+
+/* Enhanced Typography Hierarchy for Medium Cards (span 5-6) */
+/* Medium cards get larger fonts with improved typography hierarchy */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-title {
+    font-size: 1.1rem !important;
+    font-weight: 800 !important;
+    /* Increased from 700 to 800 for stronger hierarchy */
+    line-height: 1.25 !important;
+    /* Tighter line height for better control */
+    letter-spacing: -0.01em !important;
+    /* Slight negative letter spacing for modern look */
+    margin-bottom: 0.5rem !important;
+    /* Better spacing below title */
+}
+
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-time-duration {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    /* Better line height for readability */
+    margin-bottom: 0.375rem !important;
+    /* Consistent spacing */
+    min-height: 1.3em !important;
+    /* Ensure consistent height for larger cards */
+}
+
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-time {
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    /* Strong weight for primary time info */
+    color: #1e293b !important;
+    /* Maintain dark color for contrast */
+    letter-spacing: 0.01em !important;
+    /* Slight positive spacing for time */
+    line-height: 1.3 !important;
+    /* Optimal line height */
+}
+
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-duration {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    /* Medium weight for secondary info */
+    color: #475569 !important;
+    /* Maintain medium color for contrast */
+    letter-spacing: 0.005em !important;
+    /* Subtle spacing */
+    line-height: 1.3 !important;
+    /* Match time line height */
+}
+
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-location-organizer {
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+    /* Better line height for metadata */
+    margin-top: 0.25rem !important;
+    /* Consistent spacing from time */
+}
+
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-location,
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-organizer {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    /* Reduced from 600 to 500 for better hierarchy */
+    color: var(--text-on-pastel) !important;
+    /* Dynamic color based on theme */
+    letter-spacing: 0.005em !important;
+    /* Subtle spacing */
+    line-height: 1.35 !important;
+    /* Optimal line height for metadata */
+    margin-bottom: 0.125rem !important;
+    /* Small spacing between location and organizer */
+}
+
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-category-badge .event-category-pill {
+    font-size: 0.75rem !important;
+    font-weight: 800 !important;
+    /* Strong weight for category prominence */
+    padding: 4px 10px !important;
+    /* Increased padding for better touch targets */
+    letter-spacing: 0.05em !important;
+    /* Increased spacing for uppercase text */
+    line-height: 1.2 !important;
+    /* Tight line height for compact badges */
+    margin-bottom: 0.5rem !important;
+    /* Better spacing below category */
+}
+
+/* Dynamic Font Sizing for Large Cards (span 7-8) */
+/* Large cards get even larger fonts for maximum readability */
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-title {
+    font-size: 1.2rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-time-duration {
+    font-size: 0.9rem !important;
+    min-height: 1.4em !important;
+    /* Ensure consistent height for large cards */
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0 !important;
+    /* No gap needed since we're using transform for spacing */
+    flex-wrap: nowrap !important;
+    /* Prevent wrapping but allow proper spacing */
+    min-width: 0 !important;
+    /* Allow flex items to shrink if needed */
+}
+
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-time {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    /* Maintain dark color for contrast */
+    flex-shrink: 0 !important;
+    /* Prevent time from shrinking */
+    white-space: nowrap !important;
+    /* Keep time on single line */
+}
+
+.tech-calendar-week-view .event-card[data-span-gt-6]:not([data-span-gt-8]) .event-duration,
+.tech-day-view .event-card[data-span-gt-6]:not([data-span-gt-8]) .event-duration,
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-duration {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary-on-pastel) !important;
+    /* Dynamic color based on theme */
+    flex-shrink: 0 !important;
+    /* Prevent duration from shrinking */
+    white-space: nowrap !important;
+    /* Keep duration on single line */
+    transform: translate(79px, -3px) !important;
+    /* Move right 79px and up 3px to create proper spacing */
+}
+
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-location-organizer {
+    font-size: 0.85rem !important;
+}
+
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-location,
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-organizer {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: var(--text-on-pastel) !important;
+    /* Dynamic color based on theme */
+}
+
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-category-badge .event-category-pill {
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    padding: 4px 10px !important;
+}
+
+
+/* Dynamic Font Sizing for Extra Large Cards (span 9+) */
+/* Extra large cards get maximum font sizes */
+.event-card[data-span-gt-8] .event-title {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+}
+
+.event-card[data-span-gt-8] .event-time-duration {
+    font-size: 0.95rem !important;
+    min-height: 1.5em !important;
+    /* Ensure consistent height for extra large cards */
+}
+
+.event-card[data-span-gt-8] .event-time {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+    /* Maintain dark color for contrast */
+}
+
+.event-card[data-span-gt-8] .event-duration {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: var(--text-secondary-on-pastel) !important;
+    /* Dynamic color based on theme */
+    transform: translate(79px, -3px) !important;
+    /* Move right 79px and up 3px to create proper spacing */
+}
+
+.event-card[data-span-gt-8] .event-location-organizer {
+    font-size: 0.9rem !important;
+}
+
+.event-card[data-span-gt-8] .event-location,
+.event-card[data-span-gt-8] .event-organizer {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: var(--text-on-pastel) !important;
+    /* Dynamic color based on theme */
+}
+
+.event-card[data-span-gt-8] .event-category-badge .event-category-pill {
+    font-size: 0.85rem !important;
+    font-weight: 800 !important;
+    padding: 4px 12px !important;
+}
+
+.event-card .event-category-badge {
+    margin-bottom: var(--space-xs);
+}
+
+.event-card .event-category-badge .event-category-pill {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.event-card .event-time-duration {
+    display: flex;
+    align-items: center;
+    /* Center align for visual consistency */
+    justify-content: flex-start;
+    gap: var(--space-xs);
+    font-size: 0.75rem;
+    color: var(--text-secondary-on-pastel);
+    font-weight: 500;
+    line-height: 1.4;
+    /* Better line height for readability */
+    margin-bottom: 0.25rem;
+    /* Consistent spacing */
+    min-height: 1.2em;
+    /* Ensure consistent height for alignment */
+}
+
+.event-card .event-time {
+    color: #1e293b;
+    /* Dark slate color for better contrast on pastel backgrounds */
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    /* Slight positive spacing for time */
+    line-height: 1.3;
+    /* Optimal line height */
+    display: flex;
+    align-items: center;
+    /* Ensure proper vertical alignment */
+}
+
+/* Monospace time styling for Linear/Notion aesthetic (week view) */
+.tech-calendar-week-view .event-card .event-time {
+    font-family: var(--font-mono) !important;
+    /* Monospace font for data feel */
+    font-size: 10px !important;
+    /* Smaller size for data */
+    opacity: 0.6 !important;
+    /* Lower opacity to signal "data" vs "content" */
+    font-weight: 500 !important;
+    /* Medium weight */
+    letter-spacing: 0.02em !important;
+    /* Slightly more spacing for monospace */
+}
+
+.event-card .event-duration {
+    color: var(--text-secondary-on-pastel);
+    /* Dynamic color based on theme */
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    /* Subtle spacing */
+    line-height: 1.3;
+    /* Match time line height */
+    display: flex;
+    align-items: center;
+    /* Ensure proper vertical alignment */
+}
+
+.event-card .event-location-organizer {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.7rem;
+    color: var(--text-on-pastel);
+    /* Dynamic color based on theme */
+    line-height: 1.4;
+    /* Better line height for metadata */
+    margin-top: 0.125rem;
+    /* Consistent spacing from time */
+}
+
+.event-card .event-location,
+.event-card .event-organizer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    color: var(--text-on-pastel);
+    /* Dynamic color based on theme */
+    letter-spacing: 0.005em;
+    /* Subtle spacing */
+    line-height: 1.35;
+    /* Optimal line height for metadata */
+    margin-bottom: 0.125rem;
+    /* Small spacing between elements */
+}
+
+.event-card .event-location svg,
+.event-card .event-organizer svg {
+    flex-shrink: 0;
+    opacity: 0.8;
+}
+
+/* Dynamic Icon Sizing for Medium and Larger Cards */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-location svg,
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-organizer svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-location svg,
+.event-card[data-span-gt-6]:not([data-span-gt-8]) .event-organizer svg {
+    width: 14px !important;
+    height: 14px !important;
+}
+
+.event-card[data-span-gt-8] .event-location svg,
+.event-card[data-span-gt-8] .event-organizer svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.event-card:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-hover) !important;
+    z-index: 10 !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Month view: dampen hover lift to avoid pointer jitter over large blocks */
+.tech-calendar-month-view .event-card:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* Light mode text color adjustments for white background */
+.light .event-card .event-title {
+    color: var(--category-title-color, #1e293b);
+}
+
+.light .event-card .event-time,
+.light .event-card .event-duration {
+    color: var(--text-secondary-on-pastel, #475569);
+}
+
+.light .event-card .event-location,
+.light .event-card .event-organizer {
+    color: var(--text-on-pastel, #1e293b);
+}
+
+/* Event Card Header */
+.event-card .event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xs);
+}
+
+.event-card .event-badges {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+.event-card .event-category {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--category-color, var(--text-on-pastel));
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-lg);
+    border: none;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+    letter-spacing: 0.025em;
+}
+
+/* Multi-day Event Dots - bottom right corner */
+.event-card .event-day-dots {
+    position: absolute;
+    bottom: var(--card-pad);
+    right: var(--card-pad);
+    display: flex;
+    gap: 3px;
+    z-index: 20;
+}
+
+.event-card .day-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+    opacity: 0.7;
+}
+
+.event-card .day-dot.active {
+    width: 6px;
+    height: 6px;
+    opacity: 1;
+}
+
+/* Light mode dots - grey inactive, black active */
+.light .event-card .day-dot {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.light .event-card .day-dot.active {
+    background-color: rgba(0, 0, 0, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode dots - grey inactive, white active */
+.dark .event-card .day-dot {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dark .event-card .day-dot.active {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.3);
+}
+
+/* Subtle hover effect for dots */
+.event-card:hover .day-dot {
+    opacity: 0.9;
+}
+
+.event-card:hover .day-dot.active {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Organizer logo hover effects */
+.event-card:hover .event-organizer-logo-corner {
+    background: transparent;
+    /* Keep transparent on hover */
+    transform: scale(1.05);
+    transition: all var(--transition-fast);
+}
+
+.event-card .event-live-indicator {
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--text-on-pastel);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-lg);
+    border: none;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    letter-spacing: 0.025em;
+}
+
+.event-card .event-live-indicator::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: live-pulse 2s infinite;
+}
+
+@keyframes live-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Enhanced Event Title Typography */
+.event-card .event-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--category-title-color, var(--text-on-pastel));
+    /* Use darker shade of category color */
+    line-height: 1.25;
+    /* Tighter line height for better control */
+    letter-spacing: -0.01em;
+    /* Slight negative spacing for modern look */
+    margin-bottom: 0.375rem;
+    /* Better spacing below title */
+    margin-top: 0;
+    /* Remove any default margin */
+    /* Allow title to wrap naturally to multiple lines */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    /* Ensure proper text wrapping for long titles */
+    white-space: normal;
+    word-break: break-word;
+    /* Prevent text overflow */
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    /* Allow up to 3 lines */
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+}
+
+/* Event Tags Section */
+.event-card .event-tags-section {
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-xs);
+}
+
+.event-card .event-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    /* Allow wrapping to new line */
+    gap: var(--space-xs);
+    align-items: flex-start;
+    /* Align to top for better multi-line appearance */
+    align-content: flex-start;
+    /* Pack items to the start */
+    /* Ensure proper spacing when items wrap */
+    row-gap: var(--space-xs);
+}
+
+/* Event Tag Pills */
+.event-card .event-session-type,
+.event-card .event-category-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-lg);
+    letter-spacing: 0.025em;
+    line-height: 1.2;
+    /* Allow natural wrapping based on content */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 1;
+    flex-basis: auto;
+    /* Allow natural sizing */
+    min-width: 0;
+    /* Allow shrinking if needed */
+}
+
+/* For smaller cards, constrain pill width and allow wrapping */
+.event-card:not([data-span-gt-4]) .event-session-type,
+.event-card:not([data-span-gt-4]) .event-category-pill {
+    max-width: calc(50% - var(--space-xs));
+    /* Allow two pills per row with gap for small cards */
+    flex-shrink: 1;
+}
+
+/* For medium cards, allow more flexible sizing and better wrapping */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-session-type,
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-category-pill {
+    max-width: calc(65% - var(--space-xs));
+    /* Allow both pills to fit on same line when possible */
+    flex-shrink: 1;
+    flex-basis: auto;
+    /* Allow natural sizing */
+}
+
+/* For larger event cards, allow full text display */
+.event-card[data-span-gt-6] .event-session-type,
+.event-card[data-span-gt-6] .event-category-pill {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    max-width: none;
+    flex-shrink: 0;
+}
+
+/* Enhanced title wrapping for different card sizes */
+.event-card[data-span-gt-4] .event-title {
+    -webkit-line-clamp: 4;
+    /* Allow more lines for larger cards */
+    line-clamp: 4;
+}
+
+.event-card[data-span-gt-6] .event-title {
+    -webkit-line-clamp: 5;
+    /* Even more lines for very large cards */
+    line-clamp: 5;
+}
+
+.event-card[data-span-gt-8] .event-title {
+    -webkit-line-clamp: 6;
+    /* Maximum lines for extra large cards */
+    line-clamp: 6;
+}
+
+/* Ensure proper spacing for wrapped titles */
+.event-card .event-title-section {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Specific styling for session type pills */
+.event-card .event-session-type {
+    order: 1;
+}
+
+/* Specific styling for category pills */
+.event-card .event-category-pill {
+    order: 2;
+    font-size: 0.7rem;
+}
+
+/* Smart wrapping for medium cards - allow natural wrapping based on content */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-tags-row {
+    /* Allow natural wrapping when content is too long */
+    flex-wrap: wrap;
+}
+
+/* For medium cards, allow category pill to wrap naturally when needed */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-category-pill {
+    /* Allow natural wrapping - only wrap when content is too long */
+    flex-basis: auto;
+    max-width: calc(65% - var(--space-xs));
+    /* Same as above, but allow wrapping when needed */
+    margin-top: 0;
+    /* No forced margin */
+}
+
+/* When category pill wraps to new line, give it full width */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-category-pill {
+    /* Use a more flexible approach - allow wrapping when needed */
+    flex-grow: 0;
+    flex-shrink: 1;
+}
+
+/* Alternative approach: Use CSS to detect when wrapping occurs */
+.event-card[data-span-gt-4]:not([data-span-gt-6]) .event-tags-row {
+    /* Ensure proper spacing when items wrap */
+    row-gap: var(--space-xs);
+}
+
+/* Reset for larger cards */
+.event-card[data-span-gt-6] .event-category-pill {
+    flex-basis: auto;
+    max-width: none;
+    margin-top: 0;
+}
+
+/* Arrow in top-right corner */
+.event-card .event-arrow-corner {
+    position: absolute;
+    top: var(--card-pad);
+    right: var(--card-pad);
+    z-index: 20;
+    /* Center the arrow icon within its container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Day view specific arrow positioning - no longer needed with new layout */
+
+/* Organizer logo positioning - now handled by view-specific classes */
+/* See tech-day-view.css and tech-week-view.css for specific positioning */
+
+/* Organizer logo styles - bottom left corner */
+.event-card .event-organizer-logo-corner {
+    position: absolute;
+    bottom: var(--card-pad);
+    left: var(--card-pad);
+    z-index: 20;
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-sm);
+    overflow: visible;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fallback image styles */
+.event-card .organizer-logo-corner-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* SVG logos - perfect scalability */
+.event-card .organizer-logo-corner-image[src$=".svg"] {
+    image-rendering: auto;
+    mix-blend-mode: normal;
+    filter: none;
+}
+
+/* PNG logos - apply filters for better appearance */
+.event-card .organizer-logo-corner-image[src$=".png"] {
+    background: transparent;
+    mix-blend-mode: multiply;
+    filter:
+        contrast(1.3) brightness(0.8) saturate(1.2) drop-shadow(0 0 1px rgba(0, 0, 0, 0.1));
+}
+
+/* SVG logos should be naturally transparent */
+.event-card svg.organizer-logo-corner-image {
+    mix-blend-mode: normal;
+    filter: none;
+}
+
+/* Event title section - top left */
+.event-card .event-title-section {
+    position: relative;
+    padding-right: 50px;
+    /* Leave space for arrow */
+    margin-bottom: var(--space-xs);
+}
+
+.event-card .event-title-section .event-title {
+    margin-bottom: 0;
+    padding-right: 0;
+    /* Remove padding from title itself */
+    padding-left: 0;
+    /* Ensure left alignment */
+    /* Ensure natural wrapping is maintained */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    word-break: break-word;
+    /* Allow more lines for larger cards */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    /* Allow up to 4 lines for title section */
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Event Meta Information */
+.event-card .event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.event-card .event-time,
+.event-card .event-location,
+.event-card .event-organizer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: 0.875rem;
+    color: var(--text-secondary-on-pastel);
+    font-weight: 500;
+}
+
+.event-card .event-time svg,
+.event-card .event-location svg {
+    color: var(--text-tertiary-on-pastel);
+    flex-shrink: 0;
+}
+
+.event-card .event-organizer {
+    font-size: 0.8125rem;
+    color: var(--text-tertiary-on-pastel);
+    font-weight: 500;
+}
+
+/* Live Event Styling */
+.event-card.live {
+    background: var(--pastel-live) !important;
+    position: relative;
+}
+
+.event-card.live::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a6f, #ce4993);
+    z-index: -1;
+    border-radius: var(--radius-lg);
+    opacity: 0.3;
+    animation: live-border 3s infinite ease-in-out;
+}
+
+@keyframes live-border {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* Past/Completed Event Styling */
+.event-card.past,
+.event-card.completed-event {
+    opacity: 0.6;
+    filter: saturate(0.5);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+    border-left: 3px solid var(--success, #10b981) !important;
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.04) 50%, transparent 100%) !important;
+}
+
+.event-card.past:hover,
+.event-card.completed-event:hover {
+    opacity: 0.75;
+    filter: saturate(0.7);
+}
+
+/* Ensure past events maintain readability */
+.event-card.past .event-title,
+.event-card.past .event-time,
+.event-card.past .event-location,
+.event-card.past .event-organizer,
+.event-card.completed-event .event-title,
+.event-card.completed-event .event-time,
+.event-card.completed-event .event-location,
+.event-card.completed-event .event-organizer {
+    opacity: 0.9;
+}
+
+/* Event Card Size Variants */
+
+/* Compact View */
+.event-card.compact {
+    padding: var(--space-xs) var(--space-md) !important;
+    padding-top: var(--space-xs) !important;
+    gap: var(--space-xs) !important;
+    /* Add bottom padding to create space for the logo */
+    padding-bottom: calc(var(--space-md) + 32px) !important;
+}
+
+/* Reduce gap between title and logo for compact cards */
+.event-card.compact .event-card-basic-info {
+    gap: 2px !important;
+}
+
+.event-card.compact .event-arrow-corner {
+    top: var(--space-xs) !important;
+    right: calc(var(--space-md) - 20px) !important;
+
+}
+
+.event-card.compact .event-title {
+    font-size: 0.9rem !important;
+    /* Allow natural text wrapping */
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    /* Allow up to 2 lines for compact view */
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.event-card.compact .event-category {
+    font-size: 0.7rem !important;
+    padding: 3px var(--space-xs) !important;
+}
+
+.event-card.compact .event-time,
+.event-card.compact .event-location {
+    font-size: 0.8125rem !important;
+}
+
+/* Mini View */
+.event-card.mini {
+    padding: var(--space-xs) var(--space-md) !important;
+    gap: var(--space-xs) !important;
+    /* Add bottom padding to create space for the logo */
+    padding-bottom: calc(var(--space-sm) + 32px) !important;
+}
+
+/* Reduce gap between title and logo for mini cards */
+.event-card.mini .event-card-basic-info {
+    gap: 2px !important;
+}
+
+/* Fix arrow positioning for mini cards */
+.event-card.mini .event-arrow-corner {
+    top: calc(var(--space-xs) + 2px) !important;
+}
+
+.event-card.mini .event-header {
+    margin-bottom: 0 !important;
+}
+
+.event-card.mini .event-title {
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    margin-bottom: var(--space-xs) !important;
+    /* Allow natural text wrapping */
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    /* Allow up to 2 lines for mini view */
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.event-card.mini .event-category {
+    font-size: 0.625rem !important;
+    padding: 2px var(--space-xs) !important;
+}
+
+.event-card.mini .event-time {
+    font-size: 0.75rem !important;
+}
+
+.event-card.mini .event-time svg {
+    width: 12px !important;
+    height: 12px !important;
+}
+
+/* Week View Specific Styling */
+.tech-calendar-week-view .event-card {
+    padding: var(--card-pad) !important;
+    gap: var(--space-xs) !important;
+    padding-bottom: var(--card-pad) !important;
+}
+
+/* Week view basic info styling is handled in tech-week-view.css */
+
+/* Week view arrow positioning is handled in tech-week-view.css */
+
+.tech-calendar-week-view .event-card .event-title {
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    margin-bottom: var(--space-xs) !important;
+    /* Allow natural text wrapping for week view */
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    /* Allow up to 3 lines for week view */
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+.tech-calendar-week-view .event-card .event-time,
+.tech-calendar-week-view .event-card .event-location,
+.tech-calendar-week-view .event-card .event-organizer {
+    font-size: 0.7rem !important;
+    line-height: 1.2 !important;
+    margin-top: var(--space-xs) !important;
+}
+
+/* Hover Effects */
+.event-card.live:hover {
+    z-index: 17 !important;
+}
+
+.event-card:hover .event-category {
+    background: rgba(255, 255, 255, 0.8);
+    transform: translateY(-1px);
+}
+
+.event-card:hover .event-time svg,
+.event-card:hover .event-location svg {
+    color: var(--text-secondary-on-pastel);
+}
+
+.event-card:hover .event-title {
+    color: var(--category-title-color, var(--text-on-pastel));
+}
+
+/* Special Event States */
+.event-card.overlapping {
+    backdrop-filter: blur(4px) saturate(1.2);
+    -webkit-backdrop-filter: blur(4px) saturate(1.2);
+    background: color-mix(in srgb, var(--category-bg, #f1f5f9) 85%, transparent) !important;
+    border: none;
+}
+
+.event-card.overlapping:hover {
+    backdrop-filter: blur(6px) saturate(1.4);
+    -webkit-backdrop-filter: blur(6px) saturate(1.4);
+    background: color-mix(in srgb, var(--category-bg, #f1f5f9) 90%, transparent) !important;
+}
+
+.event-card.tracked {
+    box-shadow: var(--shadow-card), 0 0 0 2px #6366f1;
+}
+
+/* Card Entrance Animation */
+.event-card {
+    animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Timeline Rail for Extra Large Event Cards */
+.event-left-rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    z-index: 1;
+}
+
+.event-left-rail .rail-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.event-left-rail .rail-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+    border-radius: 2px;
+    transition: height 0.3s ease;
+}
+
+.event-left-rail.live .rail-fill {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+.event-left-rail .rail-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.7;
+        transform: translateX(-50%) scale(1.1);
+    }
+}
+
+/* Multi-day Progress Bar */
+.multi-day-progress {
+    margin-top: var(--space-xs);
+}
+
+.multi-day-progress .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.multi-day-progress .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}

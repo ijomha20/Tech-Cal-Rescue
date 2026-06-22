@@ -1,0 +1,329 @@
+/* ============================================
+   KURE-CAL PREMIUM MONOCHROME SYSTEM
+   Linear-style aesthetic: Deep blacks, crisp whites, sharp accents
+   ============================================ */
+
+:root {
+  /* --- 0. LAYOUT CONSTANTS --- */
+  --navbar-height: 64px;         /* Height of the main navigation bar */
+
+  /* --- 1. CORE MONOCHROME PALETTE --- */
+  /* Backgrounds */
+  --mono-bg-main: #000000;       /* Absolute black for main backgrounds */
+  --mono-bg-surface: #0a0a0a;    /* Very deep grey for cards/surfaces */
+  --mono-bg-hover: #121212;      /* Interactive hover state */
+  --mono-bg-elevated: #1a1a1a;   /* Modals, dropdowns */
+  
+  /* Borders - Ultra subtle to sharp */
+  --mono-border-subtle: rgba(255, 255, 255, 0.08);
+  --mono-border-default: rgba(255, 255, 255, 0.12);
+  --mono-border-strong: rgba(255, 255, 255, 0.2);
+  --mono-border-highlight: rgba(255, 255, 255, 0.4);
+
+  /* Text Colors */
+  --mono-text-primary: #ffffff;
+  --mono-text-secondary: #a1a1aa; /* Zinc-400 */
+  --mono-text-tertiary: #52525b;  /* Zinc-600 */
+  --mono-text-inverse: #000000;
+
+  /* --- 2. ACCENT SYSTEM (Electric Blue / Emerald) --- */
+  /* Primary Brand Accent */
+  --accent-blue: #3b82f6;        /* Bright standard blue */
+  --accent-electric: #2563eb;    /* Deep electric blue */
+  --accent-glow: rgba(59, 130, 246, 0.5);
+  
+  --accent-emerald: #10b981;
+  
+  /* Main Gradient - Subtle, deep, professional */
+  --premium-gradient: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 100%);
+  --premium-glass: rgba(255, 255, 255, 0.03);
+}
+
+/* Light Mode Overrides (Crisp, clean, technical) */
+.light {
+  --mono-bg-main: #ffffff;
+  --mono-bg-surface: #f9fafb;
+  --mono-bg-hover: #f3f4f6;
+  --mono-bg-elevated: #ffffff;
+  
+  --mono-border-subtle: rgba(0, 0, 0, 0.06);
+  --mono-border-default: rgba(0, 0, 0, 0.1);
+  --mono-border-strong: rgba(0, 0, 0, 0.2);
+  
+  --mono-text-primary: #09090b;
+  --mono-text-secondary: #71717a;
+  --mono-text-tertiary: #a1a1aa;
+  --mono-text-inverse: #ffffff;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* 1. Glass/Surface Cards */
+.card-monochrome {
+    background: var(--mono-bg-surface);
+    border: 1px solid var(--mono-border-default);
+    border-radius: 12px;
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card-monochrome:hover {
+    border-color: var(--mono-border-strong);
+    background: var(--mono-bg-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.light .card-monochrome:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* 2. Typography Utilities */
+.text-gradient-mono {
+    background: linear-gradient(to bottom right, #fff 30%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.light .text-gradient-mono {
+    background: linear-gradient(to bottom right, #000 30%, #52525b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* 3. Button Styles - Enhanced Depth */
+.btn-monochrome-primary {
+    background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 100%);
+    color: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    font-weight: 600;
+    box-shadow: 
+        0 1px 2px rgba(0,0,0,0.1),
+        0 4px 6px -1px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,1);
+    transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    text-shadow: 0 0 0 transparent;
+}
+
+.btn-monochrome-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 
+        0 4px 12px rgba(255,255,255,0.2),
+        0 10px 15px -3px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.btn-monochrome-primary:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 1px 2px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.light .btn-monochrome-primary {
+    background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+    color: #ffffff;
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 
+        0 1px 2px rgba(0,0,0,0.1),
+        0 4px 6px -1px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.light .btn-monochrome-primary:hover {
+    background: linear-gradient(135deg, #27272a 0%, #3f3f46 100%);
+    box-shadow: 
+        0 4px 12px rgba(0,0,0,0.2),
+        0 10px 15px -3px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.btn-monochrome-secondary {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--mono-border-default);
+    color: var(--mono-text-secondary);
+    transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+    backdrop-filter: blur(4px);
+}
+
+.btn-monochrome-secondary:hover {
+    border-color: var(--mono-text-primary);
+    color: var(--mono-text-primary);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+
+/* 4. Glow Logic */
+.glow-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-effect::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 200%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.glow-effect:hover::before {
+    left: 100%;
+    transition: 0.5s;
+}
+
+/* ============================================
+   5. LINEAR-STYLE DEMO FRAME UTILITIES
+   ============================================ */
+
+/* Layered shadow system for depth */
+.shadow-linear-elevated {
+    box-shadow: 
+        0 0 0 1px rgba(255,255,255,0.03),
+        0 1px 2px rgba(0,0,0,0.4),
+        0 4px 8px rgba(0,0,0,0.3),
+        0 12px 24px rgba(0,0,0,0.25),
+        0 24px 48px rgba(0,0,0,0.2);
+}
+
+.light .shadow-linear-elevated {
+    box-shadow: 
+        0 0 0 1px rgba(0,0,0,0.03),
+        0 1px 2px rgba(0,0,0,0.06),
+        0 4px 8px rgba(0,0,0,0.04),
+        0 12px 24px rgba(0,0,0,0.03),
+        0 24px 48px rgba(0,0,0,0.02);
+}
+
+/* Linear-style focus ring */
+.focus-ring-linear:focus-visible {
+    outline: none;
+    box-shadow: 
+        0 0 0 2px var(--mono-bg-main),
+        0 0 0 4px rgba(255,255,255,0.2);
+}
+
+.light .focus-ring-linear:focus-visible {
+    box-shadow: 
+        0 0 0 2px var(--mono-bg-main),
+        0 0 0 4px rgba(0,0,0,0.1);
+}
+
+/* Refined tracking for headings */
+.tracking-tight-linear {
+    letter-spacing: -0.02em;
+    font-feature-settings: "ss01", "cv01";
+}
+
+/* Inner glow border effect */
+.border-glow-inner {
+    position: relative;
+}
+
+.border-glow-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    pointer-events: none;
+}
+
+/* Monochrome hover transition (no scale, just border) */
+.hover-border-linear {
+    transition: border-color 0.2s ease-out;
+}
+
+.hover-border-linear:hover {
+    border-color: var(--mono-border-strong);
+}
+
+/* Noise texture mixin */
+.noise-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.015;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+/* ============================================
+   6. DYNAMIC ACCENT SYSTEM
+   Overrides core monochrome defaults when data-accent is present
+   ============================================ */
+
+/* BLUE (Default/Electric) */
+:root[data-accent="blue"] {
+    --accent-primary: #3b82f6;
+    --accent-primary-hover: #2563eb;
+    --accent-primary-light: rgba(59, 130, 246, 0.12);
+    --accent-primary-foreground: #ffffff;
+    --calendar-selection-blue: #3b82f6;
+}
+
+/* PURPLE */
+:root[data-accent="purple"] {
+    --accent-primary: #8b5cf6;
+    --accent-primary-hover: #7c3aed;
+    --accent-primary-light: rgba(139, 92, 246, 0.12);
+    --accent-primary-foreground: #ffffff;
+    --calendar-selection-blue: #8b5cf6; /* Reusing var name for logic compatibility */
+}
+
+/* ORANGE */
+:root[data-accent="orange"] {
+    --accent-primary: #f97316;
+    --accent-primary-hover: #ea580c;
+    --accent-primary-light: rgba(249, 115, 22, 0.12);
+    --accent-primary-foreground: #ffffff;
+    --calendar-selection-blue: #f97316;
+}
+
+/* TEAL */
+:root[data-accent="teal"] {
+    --accent-primary: #14b8a6;
+    --accent-primary-hover: #0d9488;
+    --accent-primary-light: rgba(20, 184, 166, 0.12);
+    --accent-primary-foreground: #ffffff;
+    --calendar-selection-blue: #14b8a6;
+}
+
+/* EMERALD */
+:root[data-accent="emerald"] {
+    --accent-primary: #10b981;
+    --accent-primary-hover: #059669;
+    --accent-primary-light: rgba(16, 185, 129, 0.12);
+    --accent-primary-foreground: #ffffff;
+    --calendar-selection-blue: #10b981;
+}
+
+/* Ensure Light Mode maintains contrast for these accents */
+.light[data-accent="blue"] {
+    --accent-primary: #2563eb;
+    --accent-primary-hover: #1d4ed8;
+}
+.light[data-accent="purple"] {
+    --accent-primary: #7c3aed;
+    --accent-primary-hover: #6d28d9;
+}
+.light[data-accent="orange"] {
+    --accent-primary: #ea580c;
+    --accent-primary-hover: #c2410c;
+}
+.light[data-accent="teal"] {
+    --accent-primary: #0d9488;
+    --accent-primary-hover: #0f766e;
+}
+.light[data-accent="emerald"] {
+    --accent-primary: #059669;
+    --accent-primary-hover: #047857;
+}

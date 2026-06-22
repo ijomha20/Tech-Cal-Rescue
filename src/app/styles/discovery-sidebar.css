@@ -1,0 +1,67 @@
+.discovery-sidebar {
+    min-width: 16rem;
+}
+
+.discovery-sidebar-panel {
+    --sidebar-pad: 0; /* No padding for borderless look */
+    padding: var(--sidebar-pad);
+    gap: 0;
+}
+
+@media (min-width: 1280px) {
+    .discovery-sidebar-panel {
+        --sidebar-pad: 0;
+    }
+}
+
+.discovery-sidebar-panel h2 {
+    letter-spacing: 0.05em;
+}
+
+.discovery-sidebar-panel .filter-section:not(:last-child) {
+    margin-bottom: 0;
+}
+
+/* Add 24px margin-top to all filter sections except the first one */
+.discovery-sidebar-panel .filter-section-with-margin:not(:first-child) {
+    margin-top: 24px;
+}
+
+/* Divider removed */
+.discovery-sidebar-panel .filter-section-divider {
+    display: none;
+}
+
+/* Hide divider on first section */
+.discovery-sidebar-panel .filter-section:first-child .filter-section-divider {
+    display: none;
+}
+
+/* Ensure proper spacing for section headers */
+.discovery-sidebar-panel .filter-section button {
+    margin-top: 0;
+    padding-top: 4px;
+}
+
+.discovery-sidebar-panel .filter-option + .filter-option {
+    margin-top: 0;
+}
+
+.discovery-sidebar-panel .filter-section .filter-option:first-of-type {
+    margin-top: 0;
+}
+
+/* Ensure native inputs are hidden */
+.discovery-sidebar-panel .filter-option input[type="checkbox"],
+.discovery-sidebar-panel .filter-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Ensure consistent row height for all filter options including "All" and "Any" */
+.discovery-sidebar-panel .filter-option {
+    min-height: 28px;
+    height: 28px;
+}
+

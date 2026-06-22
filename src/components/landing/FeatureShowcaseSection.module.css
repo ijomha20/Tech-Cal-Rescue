@@ -1,0 +1,1364 @@
+/* Feature Showcase Section - Stricter Linear Design */
+
+.section {
+    position: relative;
+    padding: 72px 0;
+    background: #08090a;
+    overflow: hidden;
+    /* Subtle radial gradient */
+    background-image: radial-gradient(circle at 50% 0%, rgba(62, 207, 142, 0.05), transparent 60%);
+}
+
+/* Light mode */
+:global(:root:not(.dark)) .section,
+:global(.light) .section,
+:global(html.light) .section {
+    background: #ffffff;
+    background-image: radial-gradient(circle at 50% 0%, rgba(0, 0, 0, 0.03), transparent 60%);
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+/* Bento Grid - Strict 2x2 */
+.bentoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    --border-color: rgba(255, 255, 255, 0.08); /* Unified divider token */
+}
+
+:global(:root:not(.dark)) .bentoGrid,
+:global(.light) .bentoGrid {
+    --border-color: rgba(0, 0, 0, 0.08);
+}
+
+
+@media (max-width: 960px) {
+    .section {
+        padding: 64px 0;
+    }
+
+    .container {
+        padding: 0 24px;
+    }
+
+    .bentoGrid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reset borders for single column */
+    .staticBlock:nth-child(1) {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 0 0 32px 0;
+    }
+
+    .staticBlock:nth-child(2) {
+        border-bottom: 1px solid var(--border-color);
+        padding: 32px 0 32px 0;
+    }
+    
+    .staticBlock {
+        min-height: auto;
+        padding: 24px 0;
+    }
+
+    .interactiveBlock {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+        border-top: 1px solid var(--border-color);
+    }
+    
+    .interactiveContent {
+        padding: 32px 0;
+        /* Ensure content comes first */
+        order: 1; 
+    }
+
+    .interactiveMockup {
+        padding: 0 0 32px 0;
+        /* Ensure mockup comes second */
+        order: 2;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .mockupCard {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        
+        /* Global transparency for mobile */
+        box-shadow: none;
+        background: transparent;
+        border: none;
+    }
+    
+    .mockupCard::-webkit-scrollbar {
+        display: none;
+    }
+
+
+
+    /* Ensure clearer alignment on tablet/mobile */
+    .sessionRow {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .sessionMeta {
+        flex-direction: row;
+        width: 100%;
+        padding-left: 0;
+        justify-content: flex-start; /* Keep them together */
+        gap: 12px;
+        align-items: center;
+        margin-top: 4px;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .section {
+        padding: 48px 0;
+    }
+    
+    .container {
+        padding: 0 16px;
+    }
+
+    .featureTitle {
+        font-size: 17px;
+    }
+    
+    .featureDescription {
+        font-size: 14px;
+        max-width: 100%;
+    }
+    
+    /* Agenda Mockup Mobile Tweaks */
+    .agendaHeader {
+        padding: 16px 16px 14px;
+    }
+
+    .agendaTitle {
+        font-size: 15px;
+    }
+
+    .agendaMeta {
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+    }
+
+    .filterBar {
+        padding: 10px 16px;
+    }
+
+    .sessionRow {
+        padding: 14px 16px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sessionMain {
+        gap: 5px;
+    }
+
+    .sessionMeta {
+        flex-direction: row;
+        width: 100%;
+        padding-left: 0;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2px;
+    }
+    
+    /* Timeline Mobile Tweaks */
+    .trackHeader, .trackGrid {
+        min-width: 600px; /* Force horizontal scroll */
+    }
+
+    .trackTimeColumn, .trackTimeCell {
+        width: 44px;
+    }
+    
+    .trackTimeCell {
+        padding: 0 0 0 8px;
+    }
+    
+    .yellowTimeBadge {
+        font-size: 10px;
+    }
+    
+    /* Speakers Mobile Tweaks */
+    .stackContainer {
+        min-height: 320px;
+        padding: 16px 0;
+        perspective: 1200px;
+        overflow: hidden; /* Prevent overflow on small screens */
+    }
+    
+    .stackCard {
+        width: 240px;
+        padding: 12px;
+    }
+    
+    .stackCardBack.stackCardActive {
+        transform: translate(-50%, -50%) 
+                   rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+                   translate3d(-16px, -60px, 120px);
+    }
+
+    .stackCardMiddle.stackCardActive {
+        transform: translate(-50%, -50%) 
+                   rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+                   translate3d(-8px, -25px, 120px);
+    }
+
+    .stackCardFront.stackCardActive {
+        transform: translate(-50%, -50%) 
+                   rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+                   translate3d(0px, 10px, 120px);
+    }
+    
+    /* Font adjustments for speakers */
+    .stackText {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+    
+    .stackFooter {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   GRID CELL STRUCTURE
+   ========================================= */
+
+/* Top Static Blocks - Reduced Padding */
+.staticBlock:nth-child(1) {
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 24px 24px 0; /* Compact spacing */
+}
+
+.staticBlock:nth-child(2) {
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 0 24px 24px;
+}
+
+.staticBlock {
+    min-height: 320px; /* Reduced from 400px */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+/* Bottom Interactive Block */
+.interactiveBlock {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 360px; /* Reduced from 440px */
+    /* Ensure borders connect */
+    border-top: 1px solid var(--border-color); 
+    /* Strictly top-aligned content */
+    align-items: start; 
+}
+
+@media (max-width: 960px) {
+    .interactiveBlock {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+}
+
+/* Interactive Content (Left Column) */
+.interactiveContent {
+    /* border-right removed */
+    /* Strict padding consistency - Compact */
+    padding: 32px 32px 32px 0; 
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    /* Lock width effectively via grid, but ensure internal content doesn't stretch weirdly */
+}
+
+/* Interactive Mockup (Right Column) */
+.interactiveMockup {
+    /* Strict anchoring - Compact */
+    padding: 32px 0 32px 32px;
+    display: flex;
+    align-items: flex-start; /* Top align */
+    justify-content: flex-start; /* Left align */
+    height: 100%;
+}
+
+/* Typography & Content */
+.featureTitle {
+    font-size: 18px; /* Slightly tighter */
+    font-weight: 500;
+    line-height: 1.4;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px 0;
+}
+
+:global(:root:not(.dark)) .featureTitle,
+:global(.light) .featureTitle {
+    color: #1a1a1a;
+}
+
+.featureDescription {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.5); /* Lower contrast for hierarchy */
+    margin: 0;
+    max-width: 380px; /* Tighter block for better rhythm */
+}
+
+:global(:root:not(.dark)) .featureDescription,
+:global(.light) .featureDescription {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+/* Accordion List - Single Container Look */
+.featureList {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 32px; /* Breathing room */
+    /* border-top removed */
+}
+
+.featureItem {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 16px 0; /* Consistent vertical padding */
+    cursor: pointer;
+    border-bottom: none; /* Removed underlines */
+    transition: opacity 0.2s;
+}
+
+.featureItem:hover {
+    opacity: 0.8;
+}
+
+.featureItemActive {
+    opacity: 1;
+    /* No scale transform on active, purely state change */
+}
+
+/* Absolute Active Indicator - Never shifts layout */
+.accentBar {
+    position: absolute;
+    left: -16px; /* Positioned in the gutter/padding zone */
+    top: 16px; /* Align with text top */
+    width: 2px;
+    height: 20px; /* Fixed height marker */
+    background: #3ecf8e;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.featureItemActive .accentBar {
+    opacity: 1;
+}
+
+.accentBarSecondary {
+    display: none; 
+}
+
+.featureItemContent {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.featureItemLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+:global(:root:not(.dark)) .featureItemLabel,
+:global(.light) .featureItemLabel {
+    color: #1a1a1a;
+}
+
+.featureItemDetail {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.5;
+    max-width: 380px;
+    display: none;
+    /* Smooth expand? For now just block switch to match React logic */
+}
+
+.featureItemActive .featureItemDetail {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   CARD TREATMENT ("Crisp" Linear Style)
+   ========================================= */
+
+.staticMockup {
+    flex: 1;
+    display: flex;
+    align-items: center; /* Center alignment to balance with speakers */
+    justify-content: flex-start; /* Strict left */
+    width: 100%;
+    /* Ensure it hits the edges of the padding defined in the block */
+}
+
+.mockupCard {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 10px;
+    overflow: hidden;
+
+    /* Linear-inspired clean surface */
+    background: #141416;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+
+    transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s ease;
+}
+
+:global(:root:not(.dark)) .mockupCard,
+:global(.light) .mockupCard {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Stronger elevation for Interactive Mockup (Large Card) */
+.interactiveMockup .mockupCard {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    background: #141416;
+}
+
+/* Internal Elements - Utility cleanup */
+.panelHeader { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 0; margin-bottom: 12px; }
+.eventTitle { font-size: 15px; font-weight: 500; color: #fff; margin: 0 20px 12px; }
+:global(.light) .eventTitle { color: #1a1a1a; }
+.eventMeta { display: flex; align-items: center; gap: 16px; padding: 0 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 16px; }
+
+/* Restored Internal Classes (Compact) */
+.panelHeaderLeft { display: flex; align-items: center; gap: 6px; }
+.panelBreadcrumb { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 500; letter-spacing: 0.02em; }
+.breadcrumbIcon { width: 10px; height: 10px; color: rgba(255,255,255,0.3); }
+.panelHeaderActions { display: flex; gap: 8px; }
+.iconButton {
+    display: flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+    border-radius: 6px; 
+    background: transparent; border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Agenda Mockup (Linear Redesign - Polished) */
+
+.agendaHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.agendaInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.agendaBreadcrumb {
+    font-size: 12px;
+    color: #8A8F98;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.breadcrumbArrow {
+    color: #5F6166;
+    font-size: 11px;
+}
+
+.agendaTitle {
+    font-size: 15px;
+    font-weight: 500;
+    color: #F0F0F0;
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.agendaMeta {
+    display: flex;
+    gap: 16px;
+    margin-top: 2px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #8A8F98;
+}
+
+.metaItem svg {
+    opacity: 0.8;
+    color: #717684;
+}
+
+.agendaActions {
+    display: flex;
+    gap: 6px;
+}
+
+.iconButton {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: #717684;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.iconButton:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #E0E0E0;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Filter Bar */
+.filterBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.01);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.sessionCount {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #717684;
+}
+
+.sessionCount svg {
+    color: #5F6166;
+}
+
+/* Segmented Control - Refined */
+.viewToggle {
+    display: flex;
+    padding: 2px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 6px;
+}
+
+.toggleButton {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #717684;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toggleButton.active {
+    background: rgba(255, 255, 255, 0.08);
+    color: #E0E0E0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Session List (Linear Rows) */
+.sessionsList {
+    padding: 0;
+}
+
+.sessionRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s ease;
+}
+
+.sessionRow:last-child {
+    border-bottom: none;
+}
+
+.sessionRow:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Hover accent indicator line (optional Linear detail) */
+.sessionRow::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 2px;
+    height: 60%;
+    background: #5E6AD2;
+    transition: transform 0.2s ease;
+    border-radius: 0 2px 2px 0;
+}
+
+.sessionMain {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.sessionTag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-bottom: 1px;
+    display: inline-block;
+}
+
+.sessionTitle {
+    font-size: 13px;
+    font-weight: 500;
+    color: #F0F0F0;
+    line-height: 1.4;
+    transition: color 0.15s ease;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.sessionRow:hover .sessionTitle {
+    color: #fff;
+}
+
+.sessionDetails {
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+.detailItem {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #717684;
+}
+
+.detailItem svg {
+    opacity: 0.7;
+}
+
+.sessionMeta {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-left: 16px;
+}
+
+.sessionTimeBadge {
+    font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, 'Cascadia Mono', monospace;
+    font-size: 11px;
+    color: #717684;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.addButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    color: #717684;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    padding: 0;
+}
+
+.addButton:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #FFD700;
+}
+
+/* Agenda Mockup - Light Mode */
+:global(:root:not(.dark)) .agendaHeader,
+:global(.light) .agendaHeader {
+    border-bottom-color: rgba(0, 0, 0, 0.03);
+}
+
+:global(:root:not(.dark)) .agendaTitle,
+:global(.light) .agendaTitle {
+    color: #1A1A1A;
+}
+
+:global(:root:not(.dark)) .metaItem,
+:global(.light) .metaItem {
+    color: #6B7280;
+}
+
+:global(:root:not(.dark)) .metaItem svg,
+:global(.light) .metaItem svg {
+    color: #9CA3AF;
+}
+
+:global(:root:not(.dark)) .iconButton,
+:global(.light) .iconButton {
+    border-color: rgba(0, 0, 0, 0.06);
+    color: #9CA3AF;
+}
+
+:global(:root:not(.dark)) .iconButton:hover,
+:global(.light) .iconButton:hover {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #1A1A1A;
+}
+
+:global(:root:not(.dark)) .filterBar,
+:global(.light) .filterBar {
+    background: rgba(0, 0, 0, 0.01);
+    border-bottom-color: rgba(0, 0, 0, 0.03);
+}
+
+:global(:root:not(.dark)) .sessionCount,
+:global(.light) .sessionCount {
+    color: #9CA3AF;
+}
+
+:global(:root:not(.dark)) .viewToggle,
+:global(.light) .viewToggle {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.04);
+}
+
+:global(:root:not(.dark)) .toggleButton,
+:global(.light) .toggleButton {
+    color: #9CA3AF;
+}
+
+:global(:root:not(.dark)) .toggleButton.active,
+:global(.light) .toggleButton.active {
+    background: rgba(0, 0, 0, 0.06);
+    color: #1A1A1A;
+}
+
+:global(:root:not(.dark)) .sessionRow,
+:global(.light) .sessionRow {
+    border-bottom-color: rgba(0, 0, 0, 0.03);
+}
+
+:global(:root:not(.dark)) .sessionRow:hover,
+:global(.light) .sessionRow:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+:global(:root:not(.dark)) .sessionTitle,
+:global(.light) .sessionTitle {
+    color: #1A1A1A;
+}
+
+:global(:root:not(.dark)) .sessionRow:hover .sessionTitle,
+:global(.light) .sessionRow:hover .sessionTitle {
+    color: #0A0A0A;
+}
+
+:global(:root:not(.dark)) .detailItem,
+:global(.light) .detailItem {
+    color: #9CA3AF;
+}
+
+:global(:root:not(.dark)) .sessionTimeBadge,
+:global(.light) .sessionTimeBadge {
+    color: #9CA3AF;
+    background: rgba(0, 0, 0, 0.03);
+}
+
+:global(:root:not(.dark)) .addButton,
+:global(.light) .addButton {
+    border-color: rgba(0, 0, 0, 0.06);
+    color: #9CA3AF;
+}
+
+:global(:root:not(.dark)) .addButton:hover,
+:global(.light) .addButton:hover {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #F59E0B;
+}
+
+/* Timeline */
+/* Timeline Header - Integrated */
+/* Timeline Header - Integrated Table Heading */
+.trackHeader { 
+    display: flex; 
+    /* Remove padding to let dividers hit edges, handle spacing in cells */
+    padding: 6px 0; 
+    border-bottom: 1px solid rgba(255,255,255,0.04); 
+    margin-bottom: 0; 
+    background: rgba(255, 255, 255, 0.03); /* Slightly more visible tint */
+}
+.trackTimeColumn { 
+    width: 60px; 
+    flex-shrink: 0;
+}
+.trackColumn { 
+    flex: 1; 
+    padding: 18px 16px; 
+    border-left: 1px solid rgba(255,255,255,0.02); /* Ultra subtle vertical */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/* First track column separator specifically if needed, but border-left on all trackColumns works if time column is first */
+
+
+/* Remove card styling from header names */
+.trackCard { 
+    padding: 0; 
+    background: transparent; 
+    border: none; 
+    border-radius: 0; 
+    cursor: default; 
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+.trackName { 
+    font-size: 11px; 
+    font-weight: 600; 
+    color: rgba(255,255,255,0.7); 
+    text-transform: none; /* User request: Standard case */
+    letter-spacing: 0;
+}
+.trackSubtext {
+    display: none; /* User request: Remove redundant text */ 
+    font-size: 10px; 
+    color: rgba(255,255,255,0.4); 
+}
+/* Track Grid - Table Body */
+.trackGrid { 
+    padding: 0; /* Full width for dividers */
+    display: flex; 
+    flex-direction: column; 
+    gap: 0; 
+}
+
+.trackRow { 
+    display: flex; 
+    align-items: stretch; 
+    min-height: 64px; /* Slightly taller for table feel */
+    border-bottom: 1px solid rgba(255,255,255,0.04); /* Softer horizontal */
+    padding: 0; /* Padding handled by cells */
+}
+.trackRow:last-child {
+    border-bottom: none;
+}
+
+.trackTimeCell { 
+    width: 60px; 
+    flex-shrink: 0;
+    /* Center vertically with content */
+    display: flex;
+    align-items: center;
+    padding: 0 0 0 16px; 
+}
+
+.yellowTimeBadge { 
+    font-size: 11px; 
+    color: rgba(255, 255, 255, 0.4); /* De-emphasized from yellow to muted mono */
+    font-weight: 500; 
+    font-family: monospace; 
+}
+
+.trackEventCell { 
+    flex: 1; 
+    padding: 16px 18px; 
+    display: flex; 
+    align-items: center; /* Center vertically for cleaner grid */
+    border-left: 1px solid rgba(255,255,255,0.02); /* Ultra subtle vertical */
+}
+
+/* Event Chips - Pure Text/Accent (No Box) */
+.trackEvent { 
+    /* Zero boxiness */
+    background: transparent;
+    border: none;
+    border-radius: 0; 
+    padding: 4px 0 4px 10px; 
+    /* Accent fixed consistency */
+    border-left: 2px solid rgba(62, 207, 142, 0.6); 
+    
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically too */
+    gap: 4px;
+    height: 100%; /* Ensure full height alignment */
+}
+
+.trackEventType { 
+    font-size: 9px; 
+    color: #3ecf8e; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.trackEventTitle { 
+    font-size: 11px; 
+    color: #fff; 
+    font-weight: 500; 
+    line-height: 1.4; 
+}
+
+/* Speakers */
+/* Stacked Cards for Speakers */
+.stackContainer {
+    position: relative;
+    width: 100%;
+    min-height: 380px; /* Reduced from 420px to match compact block */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    /* background: #141416; Removed for floating look */
+    perspective: 2000px; /* Linear exact perspective */
+}
+
+.stackCard {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 280px;
+    border-radius: 12px;
+    padding: 16px;
+    
+    /* Glass/Dark Theme */
+    background: rgba(30, 30, 32, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+        0 4px 24px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    /* Transition */
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+    transform-style: preserve-3d;
+}
+
+/* Stack Layers - Linear Exact 3D Transforms */
+/* Base Rotation: rotateX(13deg) rotateY(20deg) rotateZ(-12deg) */
+
+/* Stack Layers - Linear Exact 3D Transforms */
+/* Base Rotation: rotateX(13deg) rotateY(20deg) rotateZ(-12deg) */
+
+/* Stack Layers - Linear Exact 3D Transforms */
+/* Base Rotation: rotateX(13deg) rotateY(20deg) rotateZ(-12deg) */
+
+.stackCardBack {
+    /* Center -> Rotation -> Translation (Linear values extrapolated relative to center) */
+    transform: translate(-50%, -50%) 
+               rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+               translate3d(-24px, -85px, -120px); /* Lifted higher */
+    opacity: 0.5; /* Increased from 0.3 */
+    z-index: 1;
+    filter: blur(0.5px) brightness(0.8); /* Reduced blur */
+    border-color: rgba(255, 255, 255, 0.15); /* More visible border */
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.stackCardMiddle {
+    transform: translate(-50%, -50%) 
+               rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+               translate3d(-12px, -35px, -20px); /* Lifted higher */
+    opacity: 0.8; /* Increased from 0.6 */
+    z-index: 2;
+    filter: blur(0px) brightness(0.95); /* Removed blur */
+    border-color: rgba(255, 255, 255, 0.2); /* More visible border */
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.stackCardFront {
+    transform: translate(-50%, -50%) 
+               rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+               translate3d(0px, 15px, 80px); /* Kept prominent */
+    opacity: 1;
+    z-index: 3;
+    /* Stronger shadow for front card following tilt */
+    box-shadow: 
+        16px 32px 64px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(35, 35, 38, 1) 0%, rgba(30, 30, 32, 1) 100%);
+    border-color: rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Internal Card Layout */
+.stackHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.stackIcon {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px; /* Soft square icon bg like Linear */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stackLabel {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.stackContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.stackText {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 12px;
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.stackFooter {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 500;
+}
+
+/* Reusing generic speaker photo styles if needed, or defining new ones */
+.speakerPhoto { 
+    width: 20px; height: 20px; 
+    border-radius: 50%;
+    background: #3ecf8e; 
+    color: #000;
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* Interactive Hover Effect - Individual Card Pop */
+.stackContainer .stackCard:hover {
+    z-index: 100;
+    opacity: 1;
+    filter: none;
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 
+        0 24px 48px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+    
+    /* Generic transition props */
+    transition: 
+        transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        opacity 0.4s ease,
+        filter 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        z-index 0s linear 0s;
+}
+
+/* Specific Hover Transforms - Pop forward IN PLACE to avoid losing mouse focus */
+
+/* Back Card: Maintain -85px height so we don't drop out from under cursor */
+.stackCardBack.stackCardActive {
+    transform: translate(-50%, -50%) 
+               rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+               translate3d(-24px, -85px, 240px);
+}
+
+/* Middle Card: Maintain -35px height */
+.stackCardMiddle.stackCardActive {
+    transform: translate(-50%, -50%) 
+               rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+               translate3d(-12px, -35px, 240px);
+}
+
+/* Front Card: Maintain normal position */
+.stackCardFront.stackCardActive {
+    transform: translate(-50%, -50%) 
+               rotateX(13deg) rotateY(20deg) rotateZ(-12deg) 
+               translate3d(0px, 15px, 240px);
+}
+
+/* Add delay to z-index reset to prevent fighting */
+.stackContainer .stackCard {
+    /* Explicit transition for hover LEAVE */
+    transition: 
+        transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
+        opacity 0.4s ease,
+        filter 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        z-index 0s linear 0s; /* Instant drop to prevent blocking */
+}
+
+@media (max-width: 600px) {
+    .stackContainer {
+        min-height: 380px;
+        padding: 16px;
+        perspective: 1500px;
+    }
+    
+    .stackCard {
+        width: 240px;
+    }
+}
+
+/* Theme Adaptive Additions */
+
+/* Actions */
+.actionActive {
+    color: #FFD700;
+}
+
+:global(:root:not(.dark)) .actionActive,
+:global(.light) .actionActive {
+    color: #D97706; /* Amber-600 for better visibility on light bg */
+}
+
+/* Tags */
+.tagKeynote {
+    color: #46A758;
+}
+
+.tagWorkshop {
+    color: #3ECF8E;
+}
+
+:global(:root:not(.dark)) .tagKeynote,
+:global(.light) .tagKeynote {
+    color: #16A34A; /* Green-600 */
+}
+
+:global(:root:not(.dark)) .tagWorkshop,
+:global(.light) .tagWorkshop {
+    color: #059669; /* Emerald-600 */
+}
+
+/* Logos */
+.techCrunchLogo {
+    height: 16px; 
+    width: auto; 
+    display: block;
+}
+
+.logoImage {
+    height: 18px; /* Averaging for general logo image class if reused, or specific overrides */
+    width: auto;
+    display: block;
+}
+
+.invertLogo {
+    filter: invert(1);
+}
+
+:global(:root:not(.dark)) .invertLogo,
+:global(.light) .invertLogo {
+    filter: none; /* Assuming logo is dark by default */
+}
+
+/* Speaker Styles */
+.speakerRow {
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    margin-bottom: 8px;
+}
+
+.speakerName {
+    font-size: 13px; 
+    color: #fff; 
+    font-weight: 500;
+}
+
+:global(:root:not(.dark)) .speakerName,
+:global(.light) .speakerName {
+    color: #1a1a1a;
+}
+
+.speakerGreen {
+    background: #27AE60;
+    color: #fff;
+}
+
+.speakerPurple {
+    background: #8E44AD;
+    color: #fff;
+}
+
+.speakerFront {
+    width: 24px; 
+    height: 24px; 
+    font-size: 10px;
+}
+
+/* Light Mode Overrides for Stack Cards */
+
+:global(:root:not(.dark)) .stackCard,
+:global(.light) .stackCard {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 
+        0 4px 24px rgba(0,0,0,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+:global(:root:not(.dark)) .stackCardFront,
+:global(.light) .stackCardFront {
+    background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+    box-shadow: 
+        16px 32px 64px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,1);
+    border-color: rgba(0, 0, 0, 0.08); /* Ensure border is visible */
+}
+
+:global(:root:not(.dark)) .stackText,
+:global(.light) .stackText {
+    color: rgba(0, 0, 0, 0.8);
+}
+
+:global(:root:not(.dark)) .stackFooter,
+:global(.light) .stackFooter {
+    color: rgba(0, 0, 0, 0.5);
+}
+
+/* Ensure Logo Visibility in Light Mode */
+/* TechCrunch is usually green/black - visible on light */
+/* Nvidia is usually green/black or white - check visibility */
+/* OpenAI is handled by invertLogo removal */
+
+/* Ensure proper hover states in light mode */
+:global(:root:not(.dark)) .stackContainer .stackCard:hover,
+:global(.light) .stackContainer .stackCard:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: 
+        0 24px 48px rgba(0,0,0,0.15),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+/* Light Mode Overrides for Timeline */
+
+:global(:root:not(.dark)) .trackHeader,
+:global(.light) .trackHeader {
+    background: rgba(0, 0, 0, 0.02);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+:global(:root:not(.dark)) .trackColumn,
+:global(.light) .trackColumn {
+    border-left-color: rgba(0, 0, 0, 0.04);
+}
+
+:global(:root:not(.dark)) .trackName,
+:global(.light) .trackName {
+    color: #4B5563; /* Gray-600 */
+}
+
+:global(:root:not(.dark)) .trackCardActive .trackName,
+:global(.light) .trackCardActive .trackName {
+    color: #1F2937; /* Gray-800 */
+}
+
+:global(:root:not(.dark)) .trackRow,
+:global(.light) .trackRow {
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+:global(:root:not(.dark)) .trackEventCell,
+:global(.light) .trackEventCell {
+    border-left-color: rgba(0, 0, 0, 0.04);
+}
+
+:global(:root:not(.dark)) .yellowTimeBadge,
+:global(.light) .yellowTimeBadge {
+    color: #6B7280; /* Gray-500, slightly darker */
+}
+
+:global(:root:not(.dark)) .trackEventType,
+:global(.light) .trackEventType {
+    color: #059669; /* Emerald-600 - darker for visibility */
+}
+
+:global(:root:not(.dark)) .trackEventTitle,
+:global(.light) .trackEventTitle {
+    color: #1F2937; /* Gray-800 */
+}
+
+:global(:root:not(.dark)) .trackEvent:hover,
+:global(.light) .trackEvent:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
