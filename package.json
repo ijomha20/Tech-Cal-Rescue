@@ -140,7 +140,7 @@
     "zod": "^4.4.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.3",
+    "@eslint/eslintrc": "^3.3.5",
     "@next/bundle-analyzer": "^16.2.1",
     "@playwright/test": "^1.54.2",
     "@tailwindcss/typography": "^0.5.19",
